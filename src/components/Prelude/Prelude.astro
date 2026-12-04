@@ -15,16 +15,16 @@ import { site } from '@/content/site';
 </div>
 
 <style>
-  .prelude { position: relative; min-height: 180vh; padding-inline: var(--gutter); }
-  .prelude__a { position: absolute; left: var(--gutter); top: 38vh; }
-  .prelude__b { position: absolute; right: var(--gutter); top: 92vh; display: grid; justify-items: end; text-align: right; }
-  .prelude__big { font-size: clamp(2.6rem, 1rem + 6.5vw, 8rem); font-weight: 200; text-transform: uppercase; letter-spacing: 0.02em; line-height: 0.95; }
-  .prelude__c { position: absolute; left: var(--gutter); top: 128vh; max-width: 26rem; font-weight: 300; color: var(--fg-dim); text-shadow: 0 0 24px #000; }
+  .prelude { position: relative; min-height: 110vh; padding-inline: var(--gutter); }
+  .prelude__a { position: absolute; left: var(--gutter); top: 14vh; }
+  .prelude__b { position: absolute; right: var(--gutter); top: 40vh; display: grid; justify-items: end; text-align: right; }
+  .prelude__big { font-size: clamp(2.6rem, 1rem + 6.5vw, 8rem); font-weight: 200; text-transform: uppercase; letter-spacing: 0.02em; line-height: 0.95; filter: drop-shadow(0 0 6px #000) drop-shadow(0 0 22px #000); }
+  .prelude__c { position: absolute; left: var(--gutter); top: 78vh; max-width: 26rem; font-weight: 300; color: rgba(254, 254, 254, 0.82); text-shadow: 0 0 4px #000, 0 0 14px #000, 0 0 28px #000; }
   @media (max-width: 760px) {
-    .prelude { min-height: 130vh; }
-    .prelude__a { top: 22vh; }
-    .prelude__b { top: 58vh; }
-    .prelude__c { top: 98vh; right: var(--gutter); }
+    .prelude { min-height: 95vh; }
+    .prelude__a { top: 12vh; }
+    .prelude__b { top: 34vh; }
+    .prelude__c { top: 66vh; right: var(--gutter); }
   }
 </style>
 

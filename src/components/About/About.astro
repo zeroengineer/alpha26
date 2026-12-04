@@ -1,20 +1,17 @@
 ---
 /**
  * The Programme — three chapters toured by the α stage:
- *   about     the brief, as three blocks at different columns and depths (each drifts at its own speed)
+ *   about     the brief, as two blocks at different columns and depths (each drifts at its own speed)
  *   pillars   five "figure" annotations around the α, drawing-board style, leader lines pointing in.
  *             On phones this block is a pinned tour instead (doyourdesign studio-tour pattern): a HUD with
  *             a counter, one chapter at a time blur-fading in at the bottom while the α takes a new pose.
- *   statement the closing line, set huge on one baseline; the camera flies through the α's bowl behind it
  */
 import Section from '@/components/Section/Section.astro';
 import { site } from '@/content/site';
 const { about } = site;
-const statementWords = about.closing.split(' ');
 const paraLayout = [
   { cls: 'prog__p--a', speed: 0.92 },
   { cls: 'prog__p--b', speed: 1.14 },
-  { cls: 'prog__p--c', speed: 0.97 },
 ];
 const corners = ['tl', 'tr', 'bl', 'br', 'bc'] as const;
 const pillarSpeeds = [0.88, 1.16, 1.08, 0.9, 1.04];
@@ -46,43 +43,33 @@ const pad = (n: number) => String(n).padStart(2, '0');
       </ol>
     </div>
   </div>
-
-  <div class="statement" data-station="statement">
-    <p class="statement__text display" data-speed="0.92">
-      <span class="sr-only">{about.closing}</span>
-      {statementWords.map((w) => (
-        <span class="statement__word metal-text" data-soft data-word aria-hidden="true">{w}</span>
-      ))}
-    </p>
-  </div>
 </Section>
 
 <style>
-  /* ---- the brief: three blocks, three columns, three depths ---- */
-  .prog { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); row-gap: clamp(6rem, 22vh, 14rem); }
-  .prog__p { font-weight: 300; color: var(--fg-dim); text-shadow: 0 0 28px #000, 0 0 8px #000; opacity: 0; }
+  /* ---- the brief: two blocks, two columns, two depths ---- */
+  .prog { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); row-gap: clamp(3rem, 9vh, 6rem); }
+  .prog__p { font-weight: 300; color: rgba(254, 254, 254, 0.82); text-shadow: 0 0 4px #000, 0 0 14px #000, 0 0 28px #000; opacity: 0; }
   .prog__p--a { grid-column: 1 / span 6; font-size: var(--text-lg); color: var(--fg); }
-  .prog__p--b { grid-column: 4 / span 5; }
-  .prog__p--c { grid-column: 2 / span 5; }
+  .prog__p--b { grid-column: 6 / span 6; }
   @media (max-width: 900px) {
-    .prog__p--a, .prog__p--b, .prog__p--c { grid-column: 1 / -1; }
+    .prog__p--a, .prog__p--b { grid-column: 1 / -1; }
     .prog__p--b { padding-left: 12%; }
   }
 
   /* ---- pillars: annotations around the α ---- */
-  .pillars { position: relative; min-height: 230vh; margin-top: clamp(8rem, 24vh, 16rem); }
+  .pillars { position: relative; min-height: 150vh; margin-top: clamp(4rem, 10vh, 7rem); }
   .pillars__caption { position: absolute; left: 50%; top: 0; translate: -50% 0; white-space: nowrap; }
-  .pillars__list { position: relative; min-height: 210vh; }
+  .pillars__list { position: relative; min-height: 140vh; }
   .tour-hud { display: none; }
   .pillar {
     position: absolute; width: min(28rem, 42vw); display: grid; gap: var(--space-2);
-    padding: var(--space-4) 0; text-shadow: 0 0 24px #000;
+    padding: var(--space-4) 0; text-shadow: 0 0 4px #000, 0 0 14px #000, 0 0 28px #000;
   }
-  .pillar--tl { left: 0; top: 14vh; }
-  .pillar--tr { right: 0; top: 48vh; text-align: right; }
-  .pillar--bl { left: 6%; top: 92vh; }
-  .pillar--br { right: 4%; top: 128vh; text-align: right; }
-  .pillar--bc { left: 2%; top: 168vh; }
+  .pillar--tl { left: 0; top: 8vh; }
+  .pillar--tr { right: 0; top: 30vh; text-align: right; }
+  .pillar--bl { left: 6%; top: 60vh; }
+  .pillar--br { right: 4%; top: 84vh; text-align: right; }
+  .pillar--bc { left: 2%; top: 112vh; }
   .pillar__leader { position: absolute; top: 1.9rem; width: clamp(3rem, 12vw, 12rem); height: 1px; background: linear-gradient(90deg, var(--line-strong), transparent); }
   .pillar--tl .pillar__leader, .pillar--bl .pillar__leader, .pillar--bc .pillar__leader { left: 100%; margin-left: 1rem; }
   .pillar--tr .pillar__leader, .pillar--br .pillar__leader { right: 100%; margin-right: 1rem; background: linear-gradient(270deg, var(--line-strong), transparent); }
@@ -91,17 +78,17 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .pillar--tr .pillar__leader::after, .pillar--br .pillar__leader::after { left: -6px; }
   .pillar__no { font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.2em; color: var(--fg-dim); }
   .pillar__title { font-size: var(--text-xl); font-weight: 300; text-transform: uppercase; letter-spacing: 0.04em; overflow-wrap: normal; word-break: normal; }
-  .pillar__text { font-size: var(--text-sm); font-weight: 300; color: var(--fg-dim); }
+  .pillar__text { font-size: var(--text-sm); font-weight: 300; color: rgba(254, 254, 254, 0.82); }
   @media (max-width: 760px) {
     .pillars, .pillars__list { min-height: 0; }
     .pillars__caption { position: static; translate: none; margin-bottom: var(--space-8); }
-    .pillar { position: relative; inset: auto; width: auto; margin-bottom: 18vh; text-align: left !important; }
+    .pillar { position: relative; inset: auto; width: auto; margin-bottom: 8vh; text-align: left !important; }
     .pillar:nth-child(even) { margin-left: 18%; }
     .pillar__leader { display: none; }
   }
   /* ---- phones: the pinned programme tour (island.ts drives the chapters, Stage/lite.ts the α) ---- */
   @media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
-    .pillars { height: 520svh; }
+    .pillars { height: 320svh; }
     .pillars__pin { position: sticky; top: 0; height: 100svh; }
     .pillars__caption { display: none; }
     .tour-hud {
@@ -120,19 +107,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
     .pillar__text { font-size: var(--text-base, 1rem); max-width: 32rem; }
   }
 
-  /* ---- statement: words at different depths over the fly-through ---- */
-  .statement { min-height: 160vh; display: grid; align-content: center; margin-top: clamp(6rem, 20vh, 12rem); }
-  .statement__text {
-    display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25em 0.55em; text-align: center;
-    font-size: clamp(1.6rem, 0.6rem + 4.2vw, 5.4rem); letter-spacing: 0.12em; text-indent: 0; line-height: 1.25;
-    filter: drop-shadow(0 0 18px #000);
-  }
-  .statement__word { display: inline-block; }
   @media (max-width: 760px) {
-    .prog { row-gap: 5rem; }
-    .pillars { margin-top: 6rem; }
-    .statement { min-height: 110vh; margin-top: 4rem; }
-    .statement__text { letter-spacing: 0.08em; }
+    .prog { row-gap: 3rem; }
+    .pillars { margin-top: 3rem; }
   }
 </style>
 

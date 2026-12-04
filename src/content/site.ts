@@ -58,11 +58,9 @@ export const site = {
     heading: 'The Programme',
     eyebrow: 'Careers and Ventures in the Age of AI',
     paragraphs: [
-      'The question is no longer whether AI will change engineering careers, but how quickly students can adapt. The routine work through which freshers once entered industry, such as coding, testing, documentation and data analysis, is increasingly handled with AI, and employers expect graduates to use these tools confidently from the start.',
       "ALPHA '26 responds on three fronts: showing budding entrepreneurs how to build ventures with AI, training students for job roles that have evolved with AI, and guiding them towards careers that stay relevant as AI advances. Industry-led talks, hands-on workshops and an overnight build sprint bring 100 pre-final and final-year students from all engineering branches together with the people who hire, build and lead.",
       'Every participant leaves with more than a certificate: an AI-powered project and venture pitch built on a real industry problem, a personal career map, and a network of professionals, founders and peers from other branches and colleges.',
     ],
-    closing: "Don't just pursue opportunities. Create them.",
     /** The five chapters of the programme, from the event plan (three tracks, the sprint, the meetup). */
     pillars: [
       { title: 'Entrepreneurship with AI', text: 'Founders show how to use AI to identify problems, validate ideas, build prototypes and run lean ventures with small teams.' },
