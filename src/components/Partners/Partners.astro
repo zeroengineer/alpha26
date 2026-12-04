@@ -71,11 +71,12 @@ const logoSrc = (file: string) => `/partners/${file}`;
   .tier__grid { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); }
   .tier--title .tier__grid { grid-template-columns: minmax(0, 24rem); }
   .tier--gold .tier__grid { grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); }
-  /* Opaque, blurred tiles: the 3D α passes behind this section and must not show through the logos. */
+  /* Opaque, blurred tiles: the 3D α passes behind this section and must not show through the logos.
+     Logos keep their original colours (the one place, with speaker photos, where colour appears). */
   .logo { display: grid; place-items: center; aspect-ratio: 3 / 1; border: 1px solid var(--line); background: rgba(0, 0, 0, 0.8); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); padding: var(--space-6); opacity: 0; transition: border-color var(--dur-fast); }
   .logo:hover { border-color: var(--line-strong); }
   .logo img, .logo a { max-height: 100%; }
-  .logo img { width: 100%; height: 100%; object-fit: contain; filter: grayscale(1); }
+  .logo img { width: 100%; height: 100%; object-fit: contain; }
 
   .collab { display: grid; gap: var(--space-6); margin-top: clamp(4rem, 8vw, 6rem); }
   .collab--solo { margin-top: 0; }

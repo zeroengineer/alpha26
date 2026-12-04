@@ -4,15 +4,32 @@
     "name": "Seethu Bhaskaran",
     "role": "Solution Architect",
     "org": "Infocepts",
-    "photo": { "src": "seethu-bhaskaran.jpeg", "alt": "Seethu Bhaskaran", "position": "50% 30%" },
-    "session": { "kind": "talk", "label": "Industry Talk", "title": "Rewired", "subtitle": "AI, the New World of Work & Your Unfair Advantage" },
-    "highlights": ["6× Databricks Certified", "Databricks Champion", "AWS AI Certified", "GCP GenAI Certified"]
+    "photo": {
+      "src": "seethu-bhaskaran.jpeg",
+      "alt": "Seethu Bhaskaran",
+      "position": "50% 30%"
+    },
+    "session": {
+      "kind": "talk",
+      "label": "Industry Talk",
+      "title": "Rewired",
+      "subtitle": "AI, the New World of Work & Your Unfair Advantage"
+    }
   },
   {
     "id": "solomon-staby",
     "name": "Solomon Staby",
     "role": "GenAI Engineer",
-    "photo": { "src": "solomon-staby.jpeg", "alt": "Solomon Staby", "position": "50% 28%" },
-    "session": { "kind": "workshop", "label": "Hands-on Workshop", "title": "AIvolve", "subtitle": "Generative AI: Where do we stand now?" }
+    "photo": {
+      "src": "solomon-staby.jpeg",
+      "alt": "Solomon Staby",
+      "position": "50% 28%"
+    },
+    "session": {
+      "kind": "workshop",
+      "label": "Hands-on Workshop",
+      "title": "AIvolve",
+      "subtitle": "Generative AI: Where do we stand now?"
+    }
   }
 ]
