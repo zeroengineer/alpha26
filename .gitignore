@@ -10,6 +10,6 @@ test-results/
 .env.*
 !.env.example
 
-# Marketing exports (posters, Snaptiqz banners) — kept locally / in Figma, not part of the site
-/early-bird/
-/SNAPTIQZ *.png
+# Marketing material (posters, poster logos, Snaptiqz images, the MOU, original photos/logos as supplied)
+# — kept locally / in Figma, not part of the site. See README "Folder layout".
+/marketing/

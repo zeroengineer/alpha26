@@ -48,7 +48,21 @@ npm run build      # production build to dist/
   its own speed (`src/lib/motion/parallax.ts`). Text focuses in out of a blur line by line and blurs away as it
   leaves (`src/lib/motion/reveal.ts`).
 
-## Project layout
+## Folder layout
+```
+src/                      the website (below)
+public/                   served as-is: fonts, favicon, og image, partner logos, Google verification file
+tests/                    vitest unit tests (tests/unit) + Playwright e2e (tests/e2e)
+scripts/                  font subsetting, og image and hero capture helpers
+marketing/                NOT part of the site, git-ignored, kept locally:
+  posters/                  early-bird/ (poster sources + render scripts) and exported speaker posters
+  poster-logos/             logo strips used in poster headers/footers
+  snaptiqz/                 Snaptiqz banner, mobile banner, title image, ticket background
+  mou/                      KMCT x IEEE MSS IRC MOU (PDF + source)
+  originals/                photos and logos exactly as supplied (site versions live in src/ and public/)
+```
+
+### Inside src/
 ```
 src/
   components/<Section>/   Section.astro (+ island.ts for behaviour)
@@ -59,7 +73,7 @@ src/
   lib/                    island loader, nav builder, motion primitives
   styles/tokens.css       design tokens from the Figma poster
   styles/global.css       fonts, reset, utilities (.metal-text, .display, .section-no …)
-  assets/                 brand logos, poster artwork, fonts, placeholder photos
+  assets/                 brand logos, poster artwork, fonts, gallery + venue photos, speaker photos
 public/fonts/             subset woff2 (regenerate with `npm run fonts:subset`)
 ```
 
