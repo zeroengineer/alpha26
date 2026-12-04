@@ -23,6 +23,6 @@ export const host = {
   address: 'Manassery, Thazhecode, Kerala 673582',
   mapEmbedUrl: 'https://www.google.com/maps?q=KMCT+Institute+of+Emerging+Technology+and+Management,+Manassery&output=embed',
   mapUrl: 'https://www.google.com/maps/search/?api=1&query=KMCT+Institute+of+Emerging+Technology+and+Management+Manassery',
-  /** No campus photo yet — the map fills the media slot until one is added. */
-  image: null as { src: string; alt: string } | null,
+  /** Campus photo (keystone-corrected from the supplied shot); the map moves to the strip below it. */
+  image: { src: 'kmct-ietm-campus.jpg', alt: 'Front of the KMCT Institute of Emerging Technology and Management building, Manassery' } as { src: string; alt: string } | null,
 };

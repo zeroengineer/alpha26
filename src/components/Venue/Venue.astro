@@ -46,12 +46,14 @@ const mapTitle = `Map: ${host.name}`;
   .venue__media iframe { display: block; width: 100%; height: 100%; border: 0; filter: grayscale(1) invert(0.92) contrast(1.1); }
   .venue__directions { justify-self: start; font-size: var(--text-xs); letter-spacing: var(--track-eyebrow); text-transform: uppercase; color: var(--fg); text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 2px; }
   .venue__directions:hover, .venue__directions:focus-visible { border-color: var(--fg); }
-  .venue__body { display: grid; gap: var(--space-4); opacity: 0; }
+  /* Opaque, blurred panel: the chrome α passes behind this column on desktop and washed the text out. */
+  .venue__body { display: grid; gap: var(--space-4); opacity: 0; padding: var(--space-6); border: 1px solid var(--line); background: rgba(0, 0, 0, 0.8); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+  @media (max-width: 900px) { .venue__body { padding: var(--space-4); } }
   .venue__name { font-size: var(--text-xl); font-weight: 400; letter-spacing: -0.01em; }
-  .venue__text { font-weight: 300; color: var(--fg-dim); }
+  .venue__text { font-weight: 300; color: rgba(254, 254, 254, 0.8); }
   .venue__facts { display: grid; gap: var(--space-3); margin-top: var(--space-4); border-top: 1px solid var(--line); }
   .venue__facts div { display: grid; grid-template-columns: 6rem minmax(0, 1fr); padding-block: var(--space-3); border-bottom: 1px solid var(--line); }
-  .venue__facts dt { font-size: var(--text-xs); letter-spacing: var(--track-eyebrow); text-transform: uppercase; color: var(--fg-dim); }
+  .venue__facts dt { font-size: var(--text-xs); letter-spacing: var(--track-eyebrow); text-transform: uppercase; color: rgba(254, 254, 254, 0.72); }
   .venue__map { margin-top: var(--space-8); aspect-ratio: 21 / 9; border: 1px solid var(--line); overflow: hidden; }
   .venue__map iframe { width: 100%; height: 100%; border: 0; filter: grayscale(1) invert(0.92) contrast(1.1); }
 </style>
