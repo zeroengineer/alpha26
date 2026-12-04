@@ -9,8 +9,17 @@ const speakers = defineCollection({
     id: z.string(),
     name: z.string(),
     role: z.string(),
-    org: z.string(),
-    photo: image,
+    org: z.string().optional(),
+    /** position: CSS object-position for the 4:5 crop, e.g. "50% 30%". */
+    photo: image.extend({ position: z.string().optional() }),
+    /** The session this speaker leads, shown on their card until the timed schedule is public. */
+    session: z.object({
+      kind: z.enum(['keynote', 'workshop', 'panel', 'talk']),
+      label: z.string(),
+      title: z.string(),
+      subtitle: z.string().optional(),
+    }),
+    highlights: z.array(z.string()).optional(),
     links: z.object({ linkedin: z.string().url().optional(), x: z.string().url().optional() }).optional(),
   }),
 });

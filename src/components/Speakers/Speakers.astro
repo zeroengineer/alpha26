@@ -1,40 +1,66 @@
 ---
 /**
- * The Lineup (flag: speakers). Speaker cards scattered across the field at different depths,
- * then the sessions grouped by day. Rendered only when features.speakers is true.
+ * The Lineup (flag: speakers). Speaker cards scattered across the field at different depths: the
+ * announced speakers (src/content/data/speakers.json) first, then "Revealing soon" cards up to
+ * site.lineup.total. The day/time schedule below is gated separately by features.schedule.
  */
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import Section from '@/components/Section/Section.astro';
 import { site, features } from '@/content/site';
 import { resolveImage } from '@/lib/images';
+import { ALPHA_PATH, ALPHA_VIEWBOX } from '@/assets/alpha/alpha-path';
 
 const speakers = (await getCollection('speakers')).map((s) => s.data);
 const sessions = (await getCollection('sessions')).map((s) => s.data).sort((a, b) => a.day - b.day || a.time.localeCompare(b.time));
 const days = [...new Set(sessions.map((s) => s.day))];
 const byId = new Map(speakers.map((s) => [s.id, s]));
+const teasers = Array.from({ length: Math.max(0, site.lineup.total - speakers.length) }, (_, i) => String(speakers.length + i + 1).padStart(2, '0'));
+const speeds = [0.9, 1.15, 0.97, 1.22];
 const kindLabel: Record<string, string> = { keynote: 'Keynote', workshop: 'Workshop', panel: 'Panel', talk: 'Talk', networking: 'Networking' };
 ---
 <Section id="speakers" heading="The Lineup" eyebrow="Speakers & sessions" station="speakers" align="right" class="lineup">
   <div class="block" id="lineup">
-    <p class="block__lede" data-soft>The professionals in the room — and the sessions they are bringing.</p>
+    <p class="block__lede" data-soft>Ten professionals, announced one by one — and the sessions they are bringing.</p>
     <ul class="lineup__grid">
       {speakers.map((sp, i) => (
-        <li class="speaker" data-slide data-soft data-speed={[0.9, 1.15, 0.97, 1.22][i % 4]}>
+        <li class="speaker" data-slide data-soft data-speaker={sp.id} data-speed={speeds[i % 4]}>
           <figure class="speaker__media">
-            <Image src={resolveImage(sp.photo.src)} alt={sp.photo.alt} widths={[400, 700]} sizes="(max-width: 768px) 70vw, 20rem" loading="lazy" decoding="async" />
+            <Image src={resolveImage(sp.photo.src)} alt={sp.photo.alt} widths={[400, 700]} sizes="(max-width: 768px) 70vw, 20rem" loading="lazy" decoding="async" style={sp.photo.position ? `object-position: ${sp.photo.position}` : undefined} />
           </figure>
           <div class="speaker__body">
+            <p class="speaker__kind eyebrow">{sp.session.label}</p>
             <h3 class="speaker__name">{sp.name}</h3>
-            <p class="speaker__role">{sp.role}</p>
-            <p class="speaker__org eyebrow">{sp.org}</p>
+            <p class="speaker__role">{sp.role}{sp.org && <span class="speaker__org"> · {sp.org}</span>}</p>
+            <div class="speaker__session">
+              <p class="speaker__title metal-text">{sp.session.title}</p>
+              {sp.session.subtitle && <p class="speaker__subtitle">{sp.session.subtitle}</p>}
+            </div>
+            {sp.highlights && sp.highlights.length > 0 && (
+              <ul class="speaker__chips" aria-label="Highlights">
+                {sp.highlights.map((h) => <li class="chip">{h}</li>)}
+              </ul>
+            )}
             {sp.links?.linkedin && <a class="speaker__link" href={sp.links.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>}
+          </div>
+        </li>
+      ))}
+      {teasers.map((no, i) => (
+        <li class="speaker speaker--soon" data-slide data-soft data-teaser data-speed={speeds[(speakers.length + i) % 4]}>
+          <div class="speaker__media speaker__media--soon" aria-hidden="true">
+            <svg class="soon__alpha" viewBox={`0 0 ${ALPHA_VIEWBOX.w} ${ALPHA_VIEWBOX.h}`}><path d={ALPHA_PATH} fill="currentColor" /></svg>
+            <span class="soon__no">{no}</span>
+          </div>
+          <div class="speaker__body">
+            <p class="speaker__kind eyebrow">Revealing soon</p>
+            <p class="sr-only">Speaker to be announced</p>
           </div>
         </li>
       ))}
     </ul>
   </div>
 
+  {features.schedule && (
   <div class="block" id="sessions">
     <header class="block__head">
       <div>
@@ -65,6 +91,7 @@ const kindLabel: Record<string, string> = { keynote: 'Keynote', workshop: 'Works
       ))}
     </div>
   </div>
+  )}
 </Section>
 
 <style>
@@ -76,14 +103,29 @@ const kindLabel: Record<string, string> = { keynote: 'Keynote', workshop: 'Works
 
   .lineup__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-8); margin-top: var(--space-12); align-items: start; }
   .speaker:nth-child(even) { margin-top: 18vh; }
-  @media (max-width: 900px) { .lineup__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 900px) {
+    .lineup__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--space-4); }
+    .speaker:nth-child(even) { margin-top: 10vh; }
+  }
   .speaker { display: grid; gap: var(--space-4); }
   .speaker__media { aspect-ratio: 4 / 5; overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
-  .speaker__media :global(img) { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.05); }
+  /* Speaker photos stay in full colour (as on the posters): the only colour on the page. */
+  .speaker__media :global(img) { width: 100%; height: 100%; object-fit: cover; }
   .speaker__body { display: grid; gap: var(--space-1); text-shadow: 0 0 20px #000; }
+  .speaker__kind { margin-bottom: var(--space-1); }
   .speaker__name { font-size: var(--text-lg); font-weight: 400; text-transform: uppercase; letter-spacing: 0.03em; }
   .speaker__role { font-weight: 300; color: var(--fg-dim); }
-  .speaker__org { margin-top: var(--space-2); }
+  .speaker__session { margin-top: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--line); display: grid; gap: var(--space-1); }
+  /* Sora, not Switella: the stencil letters misread at card size (REWIRED read as KEWIKED). */
+  .speaker__title { font-size: var(--text-lg); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; line-height: 1.1; }
+  .speaker__subtitle { font-size: var(--text-sm); font-weight: 300; color: var(--fg-dim); }
+  .speaker__chips { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); }
+  .chip { font-size: var(--text-xs); font-weight: 400; padding: 0.3em 0.75em; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--fg-dim); text-shadow: none; }
+
+  /* Unannounced slots */
+  .speaker__media--soon { position: relative; display: grid; place-items: center; background: radial-gradient(120% 90% at 50% 40%, #121212, #030303); }
+  .soon__alpha { width: 46%; height: auto; color: var(--fg); opacity: 0.08; }
+  .soon__no { position: absolute; left: var(--space-4); bottom: var(--space-3); font-family: var(--font-mono); font-size: var(--text-sm); letter-spacing: 0.2em; color: var(--fg-dim); }
   .speaker__link { margin-top: var(--space-3); font-size: var(--text-sm); }
 
   /* Sessions */

@@ -3,15 +3,23 @@ import { test, expect } from '@playwright/test';
 test.describe('navigation', () => {
   test('renders only the launched sections and their links', async ({ page }) => {
     await page.goto('/');
-    for (const id of ['hero', 'about', 'venue', 'organisers', 'contact']) {
+    for (const id of ['hero', 'about', 'speakers', 'venue', 'organisers', 'contact']) {
       await expect(page.locator(`#${id}`)).toHaveCount(1);
     }
     await expect(page.locator('[data-nav-link="venue"]').first()).toBeAttached();
     // flagged-off sections must not exist in the DOM at all
-    for (const id of ['speakers', 'partners']) {
+    for (const id of ['partners']) {
       await expect(page.locator(`#${id}`)).toHaveCount(0);
       await expect(page.locator(`[data-nav-link="${id}"]`)).toHaveCount(0);
     }
+  });
+
+  test('lineup shows announced speakers, fills to ten with teasers, and hides the schedule', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('#speakers [data-speaker]')).toHaveCount(2);
+    await expect(page.locator('#speakers [data-teaser]')).toHaveCount(8);
+    await expect(page.locator('#speakers [data-slide]')).toHaveCount(10);
+    await expect(page.locator('#sessions')).toHaveCount(0);
   });
 
   test('nav link scrolls to its section', async ({ page, isMobile }) => {

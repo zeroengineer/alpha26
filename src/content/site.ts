@@ -1,7 +1,7 @@
 /**
  * Single source of truth for event copy, links and launch flags.
- * Until launch every section flag below is false: the matching section and its nav link are not
- * rendered at all (only `dates` is on — the dates are public and shown in the hero). To launch a section, set its flag to true and fill in the
+ * Sections whose flag below is false are hidden: the matching section and its nav link are not
+ * rendered at all. To launch a section, set its flag to true and fill in the
  * data under src/content/data/. Nothing else needs to change.
  */
 /**
@@ -17,8 +17,10 @@ const on = (key: string, value: boolean) => value || forced.includes('all') || f
 export const features = {
   /** Event dates in the structured data (JSON-LD) and the schedule header. The hero always shows them. */
   dates: on('dates', true),
-  /** "The Lineup" — speakers and sessions. */
-  speakers: on('speakers', false),
+  /** "The Lineup" — announced speakers plus "Revealing soon" cards up to site.lineup.total. */
+  speakers: on('speakers', true),
+  /** The day/time session schedule under the lineup (off until timings are confirmed). */
+  schedule: on('schedule', false),
   /** "The Venue" — host institution. */
   host: on('host', true),
   /** "Powered Together" — sponsors tiers. */
@@ -43,6 +45,8 @@ export const site = {
   theme: 'Careers and Ventures in the Age of AI',
   description:
     "ALPHA '26 is a two-day residential programme by the Industry Relations Committee of IEEE Malabar Subsection, preparing engineering students for careers and ventures in a job market that AI is reshaping.",
+  /** Speakers announced one by one: the lineup shows this many cards, unannounced ones as "Revealing soon". */
+  lineup: { total: 10 },
   dates: { start: '2026-12-12', end: '2026-12-13', display: '12 – 13 December 2026' },
   /** Snaptiqz permanent event link (never changes, unlike the custom-handle link). */
   registrationUrl: 'https://discover.snaptiqz.com/event/V6XxPRDV7w0rbfWiMa3rF',

@@ -64,7 +64,7 @@ public/fonts/             subset woff2 (regenerate with `npm run fonts:subset`)
 ```
 
 ## Launching hidden sections
-The dates (12 – 13 December 2026) are public. Speakers, venue, partners and registration are fully built but
+The dates, the lineup, the venue and registration are public. Partners and the session schedule are fully built but
 **not rendered** (neither the section nor its nav link appears in the HTML) while their flag is off.
 
 1. Open `src/content/site.ts` and flip the flag(s) in `features` to `true`.
@@ -81,12 +81,24 @@ npm run e2e:launched               # Playwright suite for the launched layout
 
 | Flag | Section | Data |
 | --- | --- | --- |
-| `speakers` | The Lineup (nav: Speakers) | `data/speakers.json`, `data/sessions.json` |
+| `speakers` (on) | The Lineup (nav: Speakers): announced speakers + "Revealing soon" cards | `data/speakers.json`, `site.lineup.total` |
+| `schedule` | day/time session list under the lineup | `data/sessions.json` |
 | `host` | The Venue (nav: Venue) | `content/organisers.ts` → `host` |
 | `sponsors` | Powered Together (nav: Partners) | `data/sponsors.json` |
 | `collaborators` | collaborators strip inside Partners | `data/collaborators.json` |
 | `dates` (on) | dates in JSON-LD + schedule header (the hero always shows them) | `site.dates` |
 | `registration` | register CTA in hero + footer | `site.registrationUrl` |
+
+## Revealing a speaker
+The lineup always shows `site.lineup.total` (10) cards: announced speakers first, the rest as "Revealing soon".
+To announce the next one:
+
+1. Drop their photo in `src/assets/speakers/` (e.g. `jane-doe.jpg`). Photos stay in full colour.
+2. Append an entry to `src/content/data/speakers.json`: `id`, `name`, `role`, optional `org`,
+   `photo` (`src`, `alt`, optional `position` such as `"50% 30%"` for the 4:5 crop),
+   `session` (`kind`: talk | workshop | panel | keynote, `label` e.g. "Industry Talk", `title`, optional `subtitle`)
+   and optional `highlights` (chips).
+3. Commit and push. One "Revealing soon" card disappears by itself.
 
 ## Deployment (Cloudflare Pages)
 - Framework preset: **Astro** · build command `npm run build` · output directory `dist` · Node 22 (`.nvmrc`).
