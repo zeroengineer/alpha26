@@ -1,13 +1,14 @@
 ---
 /**
- * Powered Together (flag: sponsors). Sponsor tiers as logo grids; collaborators as a marquee
- * (flag: collaborators). Logos live in public/partners/ and are referenced by filename.
+ * Powered Together (shown if flag sponsors or collaborators is on). Sponsor tiers as logo grids,
+ * collaborators as a static row of tiles. Logos live in public/partners/ (white, single-colour) and are
+ * referenced by filename.
  */
 import { getCollection } from 'astro:content';
 import Section from '@/components/Section/Section.astro';
 import { features } from '@/content/site';
 
-const sponsors = (await getCollection('sponsors')).map((s) => s.data);
+const sponsors = features.sponsors ? (await getCollection('sponsors')).map((s) => s.data) : [];
 const collaborators = features.collaborators ? (await getCollection('collaborators')).map((c) => c.data) : [];
 const tiers = [
   { key: 'title', label: 'Title sponsor' },
@@ -17,7 +18,8 @@ const tiers = [
 ] as const;
 const logoSrc = (file: string) => `/partners/${file}`;
 ---
-<Section id="partners" heading="Powered Together" eyebrow="Sponsors & collaborators" station="partners" class="partners">
+<Section id="partners" heading="Powered Together" eyebrow={sponsors.length ? 'Sponsors & collaborators' : 'Collaborators'} station="partners" class="partners">
+  {sponsors.length > 0 && (
   <div class="tiers" data-partners>
     {tiers.map((tier) => {
       const list = sponsors.filter((s) => s.tier === tier.key);
@@ -40,20 +42,25 @@ const logoSrc = (file: string) => `/partners/${file}`;
       );
     })}
   </div>
+  )}
 
   {collaborators.length > 0 && (
-    <div class="collab" aria-label="Collaborators">
-      <p class="section-no">Collaborators</p>
-      <div class="marquee" data-marquee>
-        <ul class="marquee__track">
-          {[...collaborators, ...collaborators].map((c, i) => (
-            <li class="marquee__item" aria-hidden={i >= collaborators.length ? 'true' : undefined}>
-              <img src={logoSrc(c.logo.src)} alt={i >= collaborators.length ? '' : c.logo.alt} loading="lazy" decoding="async" />
-              <span>{c.name}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
+    <div class:list={['collab', { 'collab--solo': sponsors.length === 0 }]}>
+      {sponsors.length > 0 && <p class="section-no">Collaborators</p>}
+      <ul class="collab__grid" data-collab aria-label="Collaborators">
+        {collaborators.map((c) => (
+          <li class="collab__item">
+            <div class="logo" data-logo>
+              {c.url ? (
+                <a href={c.url} target="_blank" rel="noreferrer" aria-label={c.name}><img src={logoSrc(c.logo.src)} alt={c.logo.alt} loading="lazy" decoding="async" /></a>
+              ) : (
+                <img src={logoSrc(c.logo.src)} alt={c.logo.alt} loading="lazy" decoding="async" />
+              )}
+            </div>
+            <p class="collab__name eyebrow" aria-hidden="true">{c.name}</p>
+          </li>
+        ))}
+      </ul>
     </div>
   )}
 </Section>
@@ -64,19 +71,25 @@ const logoSrc = (file: string) => `/partners/${file}`;
   .tier__grid { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); }
   .tier--title .tier__grid { grid-template-columns: minmax(0, 24rem); }
   .tier--gold .tier__grid { grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); }
-  .logo { display: grid; place-items: center; aspect-ratio: 3 / 1; border: 1px solid var(--line); background: var(--surface); padding: var(--space-6); opacity: 0; transition: background var(--dur-fast); }
-  .logo:hover { background: var(--surface-hover); }
+  /* Opaque, blurred tiles: the 3D α passes behind this section and must not show through the logos. */
+  .logo { display: grid; place-items: center; aspect-ratio: 3 / 1; border: 1px solid var(--line); background: rgba(0, 0, 0, 0.8); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); padding: var(--space-6); opacity: 0; transition: border-color var(--dur-fast); }
+  .logo:hover { border-color: var(--line-strong); }
   .logo img, .logo a { max-height: 100%; }
-  .logo img { width: 100%; height: 100%; object-fit: contain; filter: grayscale(1) brightness(1.6) contrast(0.9); }
+  .logo img { width: 100%; height: 100%; object-fit: contain; filter: grayscale(1); }
 
   .collab { display: grid; gap: var(--space-6); margin-top: clamp(4rem, 8vw, 6rem); }
-  .marquee { overflow: hidden; border-block: 1px solid var(--line); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
-  .marquee__track { display: flex; gap: var(--space-12); width: max-content; padding-block: var(--space-6); animation: marquee 40s linear infinite; }
-  .marquee:hover .marquee__track { animation-play-state: paused; }
-  .marquee__item { display: flex; align-items: center; gap: var(--space-4); white-space: nowrap; color: var(--fg-dim); font-size: var(--text-sm); letter-spacing: 0.1em; text-transform: uppercase; }
-  .marquee__item img { height: 2rem; width: auto; filter: grayscale(1) brightness(1.6); }
-  @keyframes marquee { to { transform: translateX(-50%); } }
-  @media (prefers-reduced-motion: reduce) { .marquee__track { animation: none; flex-wrap: wrap; width: auto; } .marquee__item[aria-hidden] { display: none; } }
+  .collab--solo { margin-top: 0; }
+  .collab__grid { display: grid; gap: var(--space-4); grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  @media (max-width: 900px) { .collab__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); } }
+  /* The whole item (logo + name) is one opaque panel, so the name stays readable over the α too. */
+  .collab__item { display: grid; grid-template-rows: auto 1fr; min-width: 0; border: 1px solid var(--line); background: rgba(0, 0, 0, 0.8); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+  .collab__item .logo { border: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  /* Fixed-height tiles; each logo scales down to fit inside (wide marks by width, tall marks by height). */
+  .collab__item .logo { --tile-h: clamp(6.5rem, 11vw, 10rem); --tile-pad: var(--space-6); aspect-ratio: auto; height: var(--tile-h); padding: var(--tile-pad); min-width: 0; }
+  .collab__item .logo img { width: auto; height: auto; max-width: 100%; max-height: calc(var(--tile-h) - 2 * var(--tile-pad)); min-width: 0; }
+  @media (max-width: 900px) { .collab__item .logo { --tile-pad: var(--space-4); } }
+  .collab__name { color: rgba(254, 254, 254, 0.78); padding: var(--space-3) var(--tile-pad, var(--space-6)); border-top: 1px solid var(--line); }
+  @media (max-width: 900px) { .collab__name { padding: var(--space-3) var(--space-4); } }
 </style>
 
 <script>

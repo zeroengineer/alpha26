@@ -23,7 +23,7 @@ import { features } from '@/content/site';
     {/* Launch-gated sections: not rendered at all until their flag in src/content/site.ts is true */}
     {features.speakers && <Speakers />}
     {features.host && <Venue />}
-    {features.sponsors && <Partners />}
+    {(features.sponsors || features.collaborators) && <Partners />}
 
     <Organisers />
     <Footer />

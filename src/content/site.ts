@@ -25,8 +25,8 @@ export const features = {
   host: on('host', true),
   /** "Powered Together" — sponsors tiers. */
   sponsors: on('sponsors', false),
-  /** Collaborators marquee inside the partners section. */
-  collaborators: on('collaborators', false),
+  /** Collaborators inside the partners section (the section shows if this or `sponsors` is on). */
+  collaborators: on('collaborators', true),
   /** Registration CTA in the hero and footer. */
   registration: on('registration', true),
 } satisfies Record<string, boolean>;

@@ -1,7 +1,6 @@
 [
-  { "id": "c1", "name": "Collaborator One", "logo": { "src": "placeholder-logo.svg", "alt": "Collaborator logo" } },
-  { "id": "c2", "name": "Collaborator Two", "logo": { "src": "placeholder-logo.svg", "alt": "Collaborator logo" } },
-  { "id": "c3", "name": "Collaborator Three", "logo": { "src": "placeholder-logo.svg", "alt": "Collaborator logo" } },
-  { "id": "c4", "name": "Collaborator Four", "logo": { "src": "placeholder-logo.svg", "alt": "Collaborator logo" } },
-  { "id": "c5", "name": "Collaborator Five", "logo": { "src": "placeholder-logo.svg", "alt": "Collaborator logo" } }
+  { "id": "ieee-kerala-section", "name": "IEEE Kerala Section", "logo": { "src": "ieee-kerala-section.png", "alt": "IEEE Kerala Section" } },
+  { "id": "ieee-yp-kerala", "name": "IEEE Young Professionals Kerala Section", "logo": { "src": "ieee-yp-kerala.png", "alt": "IEEE Young Professionals Kerala Section" } },
+  { "id": "ieee-smart-cities", "name": "IEEE Smart Cities", "logo": { "src": "ieee-smart-cities.png", "alt": "IEEE Smart Cities" } },
+  { "id": "snaptiqz", "name": "Snaptiqz", "logo": { "src": "snaptiqz.svg", "alt": "Snaptiqz" } }
 ]

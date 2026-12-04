@@ -25,9 +25,9 @@ test.describe('launched build', () => {
     await expect(page.locator('#sessions [data-session]')).toHaveCount(5);
   });
 
-  test('partners render sponsor tiers and the collaborators marquee', async ({ page }) => {
+  test('partners render sponsor tiers and the collaborators', async ({ page }) => {
     await page.goto('/#partners');
     await expect(page.locator('#partners [data-tier]')).toHaveCount(3);
-    await expect(page.locator('#partners [data-marquee]')).toHaveCount(1);
+    await expect(page.locator('#partners [data-collab] [data-logo]')).toHaveCount(4);
   });
 });

@@ -64,7 +64,7 @@ public/fonts/             subset woff2 (regenerate with `npm run fonts:subset`)
 ```
 
 ## Launching hidden sections
-The dates, the lineup, the venue and registration are public. Partners and the session schedule are fully built but
+The dates, the lineup, the venue, the collaborators and registration are public. Sponsors and the session schedule are fully built but
 **not rendered** (neither the section nor its nav link appears in the HTML) while their flag is off.
 
 1. Open `src/content/site.ts` and flip the flag(s) in `features` to `true`.
@@ -84,8 +84,8 @@ npm run e2e:launched               # Playwright suite for the launched layout
 | `speakers` (on) | The Lineup (nav: Speakers): announced speakers + "Revealing soon" cards | `data/speakers.json`, `site.lineup.total` |
 | `schedule` | day/time session list under the lineup | `data/sessions.json` |
 | `host` | The Venue (nav: Venue) | `content/organisers.ts` → `host` |
-| `sponsors` | Powered Together (nav: Partners) | `data/sponsors.json` |
-| `collaborators` | collaborators strip inside Partners | `data/collaborators.json` |
+| `sponsors` | sponsor tiers in Powered Together (nav: Partners) | `data/sponsors.json` |
+| `collaborators` (on) | collaborator tiles in Powered Together; the section shows if this or `sponsors` is on | `data/collaborators.json`, logos in `public/partners/` (white, single-colour) |
 | `dates` (on) | dates in JSON-LD + schedule header (the hero always shows them) | `site.dates` |
 | `registration` | register CTA in hero + footer | `site.registrationUrl` |
 
