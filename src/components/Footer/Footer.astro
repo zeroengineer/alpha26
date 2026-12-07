@@ -32,11 +32,14 @@ const year = new Date().getFullYear();
           <span class="contact__arrow" aria-hidden="true">↗</span>
         </a>
       </li>
-      {features.registration && (
+      {features.registration && Date.now() < Date.parse(site.registration.closes) && (
         <li>
           <a class="contact__link contact__link--cta" href={site.registrationUrl} data-contact-link data-register>
             <span class="contact__label eyebrow">Registration</span>
-            <span class="contact__value">Register for {site.name}</span>
+            <span class="contact__value">
+              <span data-register-label>Register for {site.name}</span>
+              <small class="contact__note" data-countdown-short>Closes {site.registration.displayShort}</small>
+            </span>
             <span class="contact__arrow" aria-hidden="true">→</span>
           </a>
         </li>
@@ -79,7 +82,10 @@ const year = new Date().getFullYear();
   .contact__value svg { width: 1em; height: 1em; }
   .contact__arrow { color: var(--fg-dim); transition: transform var(--dur-fast) var(--ease-out), color var(--dur-fast); }
   .contact__link:hover .contact__arrow { transform: translate(3px, -3px); color: var(--fg); }
-  .contact__link--cta .contact__value { color: var(--fg); font-weight: 400; }
+  .contact__link--cta .contact__value { color: var(--fg); font-weight: 400; flex-direction: column; align-items: flex-start; gap: 0.3em; }
+  .contact__note { font-size: var(--text-xs); letter-spacing: 0.08em; color: var(--fg-dim); font-weight: 300; }
+  .contact__link.is-closed { pointer-events: none; }
+  .contact__link.is-closed .contact__value, .contact__link.is-closed .contact__arrow { color: var(--fg-mute); }
 
   .contact__statement {
     margin-top: clamp(5rem, 12vw, 10rem); text-align: center;

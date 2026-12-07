@@ -56,8 +56,14 @@ export default function nav(bar: HTMLElement): void {
   const hero = document.getElementById('hero');
   if (navCta && hero) {
     const heroCta = hero.querySelector<HTMLElement>('[data-cta]');
+    const regDock = document.querySelector<HTMLElement>('[data-regdock]');
     const dock = (on: boolean) => {
       bar.classList.toggle('has-cta', on);
+      if (regDock) {
+        regDock.classList.toggle('is-on', on);
+        regDock.toggleAttribute('aria-hidden', !on);
+        regDock.tabIndex = on ? 0 : -1;
+      }
       navCta.toggleAttribute('aria-hidden', !on);
       navCta.tabIndex = on ? 0 : -1;
       if (heroCta) {

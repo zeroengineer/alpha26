@@ -64,5 +64,39 @@
       "title": "The AI Revolution",
       "subtitle": "Reshaping the World, Redefining Careers"
     }
+  },
+  {
+    "id": "dinoy-johny",
+    "name": "Dinoy Johny",
+    "role": "Technology Architect",
+    "org": "Tata Elxsi",
+    "photo": {
+      "src": "dinoy-johny.jpeg",
+      "alt": "Dinoy Johny",
+      "position": "50% 30%"
+    },
+    "session": {
+      "kind": "panel",
+      "label": "Panel Discussion",
+      "title": "The AI Revolution",
+      "subtitle": "Reshaping the World, Redefining Careers"
+    }
+  },
+  {
+    "id": "rahul-satheesh",
+    "name": "Dr. Rahul Satheesh",
+    "role": "Asst. Professor (Sr. Gr.)",
+    "org": "Amrita School of AI",
+    "photo": {
+      "src": "rahul-satheesh.jpeg",
+      "alt": "Dr. Rahul Satheesh",
+      "position": "50% 35%"
+    },
+    "session": {
+      "kind": "panel",
+      "label": "Panel Discussion",
+      "title": "The AI Revolution",
+      "subtitle": "Reshaping the World, Redefining Careers"
+    }
   }
 ]

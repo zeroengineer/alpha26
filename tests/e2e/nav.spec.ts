@@ -14,8 +14,8 @@ test.describe('navigation', () => {
 
   test('lineup shows announced speakers, fills to ten with teasers, and hides the schedule', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('#speakers [data-speaker]')).toHaveCount(4);
-    await expect(page.locator('#speakers [data-teaser]')).toHaveCount(6);
+    await expect(page.locator('#speakers [data-speaker]')).toHaveCount(6);
+    await expect(page.locator('#speakers [data-teaser]')).toHaveCount(4);
     await expect(page.locator('#speakers [data-slide]')).toHaveCount(10);
     await expect(page.locator('#sessions')).toHaveCount(0);
   });

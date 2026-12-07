@@ -1,14 +1,19 @@
 ---
 /** Poster copy: caption and the event dates (+ CTA when flagged). The Instagram handle lives in Contact. */
 import { site, features } from '@/content/site';
+import Countdown from '@/components/Countdown/Countdown.astro';
+
+const open = Date.now() < Date.parse(site.registration.closes);
 ---
 <div class="hero__copy" data-hero-copy>
   <h1 class="hero__caption metal-text" data-caption>IEEE MSS ALPHA’26 - BUILT TO BECOME</h1>
 
   <div class="hero__bottom">
     <p class="hero__title display metal-text" data-title>{site.dates.display}</p>
-    {features.registration && (
-      <a class="hero__cta" href={site.registrationUrl} data-cta>Register</a>
+    {features.registration && <Countdown />}
+    {/* Once closed, the countdown's eyebrow says so and the pill goes (live: .is-closed via src/lib/registration.ts). */}
+    {features.registration && open && (
+      <a class="hero__cta" href={site.registrationUrl} data-cta data-register>Register</a>
     )}
   </div>
 </div>
@@ -47,8 +52,14 @@ import { site, features } from '@/content/site';
     font-family: var(--font-sans); font-weight: 600; line-height: var(--leading-tight);
     font-size: clamp(0.9rem, calc(var(--copy-w) * 0.034), 2.6rem);
     letter-spacing: var(--title-track); text-indent: var(--title-track);
-    filter: drop-shadow(0 0 4px #000);
+    /* It crosses the brightest part of the α: stacked shadows hug each letter, and a soft dark
+       ellipse behind the line (below) knocks the chrome back so the date reads at a glance. */
+    filter: drop-shadow(0 0 2px #000) drop-shadow(0 0 6px #000) drop-shadow(0 0 14px rgba(0, 0, 0, 0.9));
     opacity: 0;
+  }
+  .hero__title::before {
+    content: ''; position: absolute; inset: -0.9em -1.2em; z-index: -1; pointer-events: none;
+    background: radial-gradient(closest-side, rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.55) 60%, transparent);
   }
 
   .hero__cta {
@@ -57,6 +68,7 @@ import { site, features } from '@/content/site';
     transition: background var(--dur-fast), border-color var(--dur-fast);
   }
   .hero__cta:hover { background: var(--surface-hover); border-color: var(--fg); }
+  .hero__cta.is-closed { display: none; }
   /* narrow screens: tighter tracking so both lines fit inside the viewport */
   @media (max-width: 640px) {
     .hero__caption { --cap-track: 0.28em; font-size: 0.56rem; }
