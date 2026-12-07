@@ -31,5 +31,21 @@
       "title": "AIvolve",
       "subtitle": "Generative AI: Where do we stand now?"
     }
+  },
+  {
+    "id": "nithesh-narayanan",
+    "name": "Nithesh Narayanan",
+    "role": "Principal Software Engineer",
+    "photo": {
+      "src": "nithesh-narayanan.jpeg",
+      "alt": "Nithesh Narayanan",
+      "position": "42% 50%"
+    },
+    "session": {
+      "kind": "talk",
+      "label": "Talk Session",
+      "title": "NextGen",
+      "subtitle": "How AI is Transforming Engineering Careers"
+    }
   }
 ]
