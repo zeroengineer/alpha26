@@ -12,30 +12,30 @@
   {
     "id": "g2",
     "image": {
-      "src": "athena-group.jpg",
-      "alt": "Participants of ATHENA 2026 at GEC Kozhikode",
-      "credit": "IEEE Malabar Subsection"
+      "src": "athena-workshop.jpg",
+      "alt": "Tote bags being painted at the ATHENA 2026 tote bag workshop",
+      "credit": "IEEE WIE Malabar Subsection"
     },
     "eventId": "athena-2026"
   },
   {
     "id": "g3",
     "image": {
-      "src": "reccap-release.jpg",
-      "alt": "Dignitaries releasing the proceedings on stage at RECCAP 2026",
-      "credit": "IEEE Kerala Section"
+      "src": "bgb-stage.jpg",
+      "alt": "Speakers on stage behind the BGB 26 letters at GEC Palakkad",
+      "credit": "IEEE WIE Malabar Subsection"
     },
-    "eventId": "reccap-2026",
+    "eventId": "bgb-2026",
     "span": "2"
   },
   {
     "id": "g4",
     "image": {
-      "src": "bgb-group.jpg",
-      "alt": "Participants and organisers of BGB '26 at GEC Palakkad",
-      "credit": "IEEE Malabar Subsection"
+      "src": "athena-group.jpg",
+      "alt": "Participants of ATHENA 2026 behind the ATHENA 2026 letters at GEC Kozhikode",
+      "credit": "IEEE WIE Malabar Subsection"
     },
-    "eventId": "bgb-2026",
+    "eventId": "athena-2026",
     "span": "2"
   },
   {
@@ -50,21 +50,21 @@
   {
     "id": "g6",
     "image": {
-      "src": "roadmap-group.jpg",
-      "alt": "Students and organisers at Road Map to Success in Engineering, PMSA HSS Elankur",
-      "credit": "IEEE SB EKCTC"
+      "src": "bgb-group.jpg",
+      "alt": "Participants of BGB '26 with the collage they made together",
+      "credit": "IEEE WIE Malabar Subsection"
     },
-    "eventId": "roadmap-2026",
+    "eventId": "bgb-2026",
     "span": "2"
   },
   {
     "id": "g7",
     "image": {
-      "src": "reccap-panel.jpg",
-      "alt": "Speakers seated on stage during a RECCAP 2026 session",
-      "credit": "IEEE Kerala Section"
+      "src": "athena-panel.jpg",
+      "alt": "Panel discussion on day two of ATHENA 2026",
+      "credit": "IEEE WIE Malabar Subsection"
     },
-    "eventId": "reccap-2026"
+    "eventId": "athena-2026"
   },
   {
     "id": "g8",
@@ -78,20 +78,21 @@
   {
     "id": "g9",
     "image": {
-      "src": "reccap-team.jpg",
-      "alt": "Organisers and volunteers of RECCAP 2026 at IIT Palakkad",
-      "credit": "IEEE Kerala Section"
+      "src": "roadmap-group.jpg",
+      "alt": "Students and organisers at Road Map to Success in Engineering, PMSA HSS Elankur",
+      "credit": "IEEE SB EKCTC"
     },
-    "eventId": "reccap-2026",
+    "eventId": "roadmap-2026",
     "span": "2"
   },
   {
     "id": "g10",
     "image": {
-      "src": "roadmap-talk.jpg",
-      "alt": "A speaker addressing students at Road Map to Success in Engineering",
-      "credit": "IEEE SB EKCTC"
+      "src": "bgb-workshop.jpg",
+      "alt": "Participants building a collage during the BGB '26 hands-on session",
+      "credit": "IEEE WIE Malabar Subsection"
     },
-    "eventId": "roadmap-2026"
+    "eventId": "bgb-2026",
+    "span": "2"
   }
 ]

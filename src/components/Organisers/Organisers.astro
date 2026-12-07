@@ -150,6 +150,8 @@ const collage: [number, number, number, number][] = [
   .event__stat-value { font-size: var(--text-xl); font-weight: 200; line-height: 1; }
   .event__stat-label { font-size: var(--text-xs); letter-spacing: 0.15em; text-transform: uppercase; color: var(--fg-dim); }
   @media (max-width: 900px) {
+    /* one column: the 12-track grid's 11 gaps alone are wider than a 360px phone */
+    .event { grid-template-columns: minmax(0, 1fr); column-gap: 0; }
     .event__media, .event--flip .event__media { grid-column: 1 / -1; grid-row: 1; }
     .event__body, .event--flip .event__body { grid-column: 1 / -1; grid-row: 2; margin-top: var(--space-6); }
   }

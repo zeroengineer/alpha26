@@ -213,6 +213,17 @@ const regOpen = features.registration && !left.closed;
   @media (min-width: 861px) {
     .menu { display: none !important; }
   }
+  /* smallest phones: brand, Register and the menu button have to share 320px */
+  @media (max-width: 360px) {
+    .nav { padding-inline: 0.75rem; }
+    .nav__brand img { height: 1.25rem; }
+    .nav__end { gap: 0.5rem; }
+    .nav__cta { padding: 0.6em 0.9em; letter-spacing: 0.08em; }
+    .nav__toggle { margin-left: 0.25rem; width: 40px; }
+    .nav__toggle i { left: 9px; }
+    .regdock__label { letter-spacing: 0.14em; }
+    .regdock__time { gap: 0.4em; }
+  }
 </style>
 
 <script>

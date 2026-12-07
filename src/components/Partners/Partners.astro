@@ -83,14 +83,17 @@ const logoSrc = (file: string) => `/partners/${file}`;
   .collab__grid { display: grid; gap: var(--space-4); grid-template-columns: repeat(4, minmax(0, 1fr)); }
   @media (max-width: 900px) { .collab__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); } }
   /* The whole item (logo + name) is one opaque panel, so the name stays readable over the α too. */
-  .collab__item { display: grid; grid-template-rows: auto 1fr; min-width: 0; border: 1px solid var(--line); background: rgba(0, 0, 0, 0.8); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+  .collab__item { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; min-width: 0; border: 1px solid var(--line); background: rgba(0, 0, 0, 0.8); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
   .collab__item .logo { border: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
   /* Fixed-height tiles; each logo scales down to fit inside (wide marks by width, tall marks by height). */
-  .collab__item .logo { --tile-h: clamp(6.5rem, 11vw, 10rem); --tile-pad: var(--space-6); aspect-ratio: auto; height: var(--tile-h); padding: var(--tile-pad); min-width: 0; }
+  .collab__item .logo { --tile-h: clamp(6.5rem, 11vw, 10rem); --tile-pad: var(--space-6); aspect-ratio: auto; grid-template-columns: minmax(0, 1fr); height: var(--tile-h); padding: var(--tile-pad); min-width: 0; }
   .collab__item .logo img { width: auto; height: auto; max-width: 100%; max-height: calc(var(--tile-h) - 2 * var(--tile-pad)); min-width: 0; }
   @media (max-width: 900px) { .collab__item .logo { --tile-pad: var(--space-4); } }
   .collab__name { color: rgba(254, 254, 254, 0.78); padding: var(--space-3) var(--tile-pad, var(--space-6)); border-top: 1px solid var(--line); }
   @media (max-width: 900px) { .collab__name { padding: var(--space-3) var(--space-4); } }
+  /* small phones: long names ("SNAPTIQZ", "SECTION") must wrap inside a half-width tile */
+  .collab__name { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+  @media (max-width: 400px) { .collab__name { letter-spacing: 0.16em; padding-inline: var(--space-3); } }
 </style>
 
 <script>
