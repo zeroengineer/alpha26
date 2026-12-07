@@ -66,12 +66,13 @@ const year = new Date().getFullYear();
   .contact__lede { max-width: 28rem; font-weight: 300; color: var(--fg-dim); font-size: var(--text-lg); }
   .contact__links { border-top: 1px solid var(--line); }
   .contact__link {
-    display: grid; grid-template-columns: 7rem minmax(0, 1fr) auto; align-items: center; gap: var(--space-4);
+    display: grid; grid-template-columns: 10rem minmax(0, 1fr) auto; align-items: center; gap: var(--space-4);
     padding-block: var(--space-6); border-bottom: 1px solid var(--line); transition: padding-left var(--dur-fast) var(--ease-out);
   }
   .contact__link:hover { padding-left: var(--space-3); }
   .contact__value { display: inline-flex; align-items: center; gap: 0.5em; font-size: var(--text-lg); font-weight: 300; min-width: 0; overflow-wrap: anywhere; }
-  @media (max-width: 640px) {
+  /* Stack the label above the value wherever the links column is narrow (phones, and the split layout below 1200px). */
+  @media (max-width: 640px), (min-width: 900px) and (max-width: 1199px) {
     .contact__link { grid-template-columns: minmax(0, 1fr) auto; }
     .contact__label { grid-column: 1 / -1; }
   }
