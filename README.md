@@ -115,6 +115,12 @@ To announce the next one:
 3. Commit and push. One "Revealing soon" card disappears by itself.
 
 ## Deployment (Cloudflare Pages)
+- **Production (alpha.ieeekerala.org) is served by Railway** (Railpack builds `npm run build` and serves `dist` with Caddy).
+  The root `Staticfile` sets `index_fallback: false` so unknown URLs return 404 instead of the homepage.
+  `public/_headers` only applies on Cloudflare Pages; `alpha26.pages.dev` is a legacy copy marked `noindex` there.
+- SEO lives in `src/layouts/Layout.astro` (title/description from `site.seoTitle`/`site.seoDescription`),
+  `src/components/Seo/JsonLd.astro` (Organization + WebSite + Event with offers and performers from speakers.json)
+  and `src/pages/llms.txt.ts`; all rebuild from content on each deploy.
 - Framework preset: **Astro** · build command `npm run build` · output directory `dist` · Node 22 (`.nvmrc`).
 - `public/_headers` sets security headers and immutable caching for `/_astro/*` and `/fonts/*`.
 - Update `site.url` in `src/content/site.ts` and `site` in `astro.config.mjs` once the final domain is known

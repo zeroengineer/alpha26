@@ -1,0 +1,3 @@
+# Railway (Railpack) serves the static build with Caddy. Astro emits real pages plus 404.html, so unknown
+# paths must not fall back to index.html (that made every URL a duplicate of the homepage, a "soft 404").
+index_fallback: false

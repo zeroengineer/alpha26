@@ -4,9 +4,9 @@ import sitemap from '@astrojs/sitemap';
 
 // Static output for Cloudflare Pages (build: `npm run build`, output dir: `dist`).
 export default defineConfig({
-  site: 'https://alpha26.pages.dev',
+  site: 'https://alpha.ieeekerala.org',
   output: 'static',
-  integrations: [sitemap()],
+  integrations: [sitemap({ lastmod: new Date() })],
   trailingSlash: 'never',
   compressHTML: true,
   build: {

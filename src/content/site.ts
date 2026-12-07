@@ -41,10 +41,18 @@ export const site = {
   organiser: 'IEEE Malabar Subsection',
   committee: 'Industry Relations Committee',
   shortOrganiser: 'IEEE MSS',
-  url: 'https://alpha26.pages.dev',
+  url: 'https://alpha.ieeekerala.org',
   theme: 'Careers and Ventures in the Age of AI',
   description:
     "ALPHA '26 is a two-day residential programme by the Industry Relations Committee of IEEE Malabar Subsection, preparing engineering students for careers and ventures in a job market that AI is reshaping.",
+  /** Search: <title> (≤60 chars) and meta description (≤155 chars). */
+  seoTitle: "ALPHA '26 | IEEE Malabar Subsection · 12–13 Dec, Kozhikode",
+  seoDescription:
+    "IEEE Malabar Subsection's two-day residential programme on engineering careers and ventures in the age of AI. 12–13 Dec 2026, KMCT IETM, Kozhikode.",
+  /** Event hours in IST, for structured data. */
+  hours: { start: '09:00:00+05:30', end: '17:00:00+05:30' },
+  /** Ticket prices (early bird) in INR and when sales opened. */
+  tickets: { currency: 'INR', validFrom: '2026-11-25T00:00:00+05:30', items: [{ name: 'IEEE Member', price: 700 }, { name: 'Non-IEEE Member', price: 900 }] },
   /** Speakers announced one by one: the lineup shows this many cards, unannounced ones as "Revealing soon". */
   lineup: { total: 10 },
   dates: { start: '2026-12-12', end: '2026-12-13', display: '12 – 13 December 2026' },

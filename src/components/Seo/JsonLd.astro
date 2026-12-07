@@ -1,30 +1,51 @@
 ---
 /**
- * Schema.org Event. Dates, location and offers are added only when their flags are on so search
- * engines never index placeholder values.
+ * Schema.org graph: the organiser, the website and the Event. Dates, location, offers and performers are
+ * added only when their flags are on so search engines never index placeholder values.
  */
+import { getCollection } from 'astro:content';
 import { site, features } from '@/content/site';
 import { host } from '@/content/organisers';
 
+const orgId = `${site.url}/#organization`;
+
+const organization = {
+  '@type': 'Organization',
+  '@id': orgId,
+  name: site.organiser,
+  alternateName: site.shortOrganiser,
+  department: { '@type': 'Organization', name: `${site.organiser} — ${site.committee}` },
+  logo: `${site.url}/icon-192.png`,
+  sameAs: [site.socials.instagram.url, site.socials.linkedin.url],
+};
+
+const website = {
+  '@type': 'WebSite',
+  '@id': `${site.url}/#website`,
+  url: `${site.url}/`,
+  name: site.name,
+  inLanguage: 'en-IN',
+  publisher: { '@id': orgId },
+};
+
 const event: Record<string, unknown> = {
-  '@context': 'https://schema.org',
   '@type': 'Event',
-  name: `${site.name} — ${site.tagline}`,
+  '@id': `${site.url}/#event`,
+  name: site.name,
+  alternateName: `${site.name} — ${site.tagline}`,
   description: site.description,
-  url: site.url,
+  url: `${site.url}/`,
   image: [`${site.url}/og.jpg`],
+  inLanguage: 'en-IN',
+  about: site.theme,
   eventStatus: 'https://schema.org/EventScheduled',
   eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-  organizer: {
-    '@type': 'Organization',
-    name: `${site.organiser} — ${site.committee}`,
-    url: site.url,
-    sameAs: [site.socials.instagram.url, site.socials.linkedin.url],
-  },
+  audience: { '@type': 'EducationalAudience', educationalRole: 'student', audienceType: 'Pre-final and final-year engineering students' },
+  organizer: { '@id': orgId },
 };
 if (features.dates) {
-  event.startDate = site.dates.start;
-  event.endDate = site.dates.end;
+  event.startDate = `${site.dates.start}T${site.hours.start}`;
+  event.endDate = `${site.dates.end}T${site.hours.end}`;
 }
 if (features.host) {
   event.location = {
@@ -34,7 +55,28 @@ if (features.host) {
   };
 }
 if (features.registration) {
-  event.offers = { '@type': 'Offer', url: new URL(site.registrationUrl, site.url).href, availability: 'https://schema.org/InStock' };
+  event.offers = site.tickets.items.map((t) => ({
+    '@type': 'Offer',
+    name: t.name,
+    price: t.price,
+    priceCurrency: site.tickets.currency,
+    validFrom: site.tickets.validFrom,
+    url: site.registrationUrl,
+    availability: 'https://schema.org/InStock',
+  }));
 }
+if (features.speakers) {
+  const speakers = (await getCollection('speakers')).map((s) => s.data);
+  if (speakers.length) {
+    event.performer = speakers.map((s) => ({
+      '@type': 'Person',
+      name: s.name,
+      jobTitle: s.role,
+      ...(s.org ? { worksFor: { '@type': 'Organization', name: s.org } } : {}),
+    }));
+  }
+}
+
+const graph = { '@context': 'https://schema.org', '@graph': [organization, website, event] };
 ---
-<script type="application/ld+json" set:html={JSON.stringify(event)} />
+<script type="application/ld+json" set:html={JSON.stringify(graph)} />

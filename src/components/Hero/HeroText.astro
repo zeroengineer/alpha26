@@ -3,10 +3,10 @@
 import { site, features } from '@/content/site';
 ---
 <div class="hero__copy" data-hero-copy>
-  <p class="hero__caption metal-text" data-caption>IEEE MSS ALPHA’26 - BUILT TO BECOME</p>
+  <h1 class="hero__caption metal-text" data-caption>IEEE MSS ALPHA’26 - BUILT TO BECOME</h1>
 
   <div class="hero__bottom">
-    <h1 class="hero__title display metal-text" data-title>{site.dates.display}</h1>
+    <p class="hero__title display metal-text" data-title>{site.dates.display}</p>
     {features.registration && (
       <a class="hero__cta" href={site.registrationUrl} data-cta>Register</a>
     )}
@@ -30,7 +30,7 @@ import { site, features } from '@/content/site';
 
   .hero__caption {
     --cap-track: var(--track-wide);
-    font-weight: 600; text-transform: uppercase; white-space: nowrap;
+    font-weight: 600; line-height: var(--leading-body); text-transform: uppercase; white-space: nowrap;
     font-size: clamp(0.56rem, calc(var(--copy-w) * 0.0184), 1.4rem);
     letter-spacing: var(--cap-track); text-indent: var(--cap-track);
     filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.25));
@@ -44,7 +44,7 @@ import { site, features } from '@/content/site';
        It is long, so it is tracked tighter than --track-display to stay inside the poster width. */
     --title-track: 0.5em;
     position: relative; white-space: nowrap;
-    font-family: var(--font-sans); font-weight: 600;
+    font-family: var(--font-sans); font-weight: 600; line-height: var(--leading-tight);
     font-size: clamp(0.9rem, calc(var(--copy-w) * 0.034), 2.6rem);
     letter-spacing: var(--title-track); text-indent: var(--title-track);
     filter: drop-shadow(0 0 4px #000);

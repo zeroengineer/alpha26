@@ -14,3 +14,7 @@
   Cache-Control: public, max-age=31536000, immutable
 /partners/*
   Cache-Control: public, max-age=86400
+
+# Legacy Cloudflare Pages address: keep it out of search; the canonical site is alpha.ieeekerala.org
+https://alpha26.pages.dev/*
+  X-Robots-Tag: noindex
