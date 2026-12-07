@@ -47,5 +47,22 @@
       "title": "NextGen",
       "subtitle": "How AI is Transforming Engineering Careers"
     }
+  },
+  {
+    "id": "shahim-baker",
+    "name": "Shahim Baker",
+    "role": "CEO",
+    "org": "Baker & Grey",
+    "photo": {
+      "src": "shahim-baker.jpeg",
+      "alt": "Shahim Baker",
+      "position": "50% 30%"
+    },
+    "session": {
+      "kind": "panel",
+      "label": "Panel Discussion",
+      "title": "The AI Revolution",
+      "subtitle": "Reshaping the World, Redefining Careers"
+    }
   }
 ]

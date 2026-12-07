@@ -19,7 +19,7 @@ test.describe('launched build', () => {
 
   test('speakers and sessions render from the collections', async ({ page }) => {
     await page.goto('/#lineup');
-    await expect(page.locator('#speakers [data-speaker]')).toHaveCount(2);
+    await expect(page.locator('#speakers [data-speaker]')).toHaveCount(4);
     await expect(page.locator('#speakers [data-slide]')).toHaveCount(10);
     await expect(page.locator('#speakers [data-slider]')).toHaveCount(0);
     await expect(page.locator('#sessions [data-session]')).toHaveCount(5);
