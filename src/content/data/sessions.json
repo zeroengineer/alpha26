@@ -7,7 +7,7 @@
   { "id": "d1-aivolve", "day": 1, "start": "13:30", "end": "16:30", "kind": "session", "label": "Workshop 1 · Parallel", "title": "AIvolve", "subtitle": "Generative AI: Where Do We Stand Now?", "speakerIds": ["solomon-staby"] },
   { "id": "d1-autom8", "day": 1, "start": "13:30", "end": "16:30", "kind": "session", "label": "Workshop 2 · Parallel", "title": "Autom8", "subtitle": "Building Automated Workflows for Everyday Tasks", "speakerIds": ["neeraj-ipe"] },
   { "id": "d1-tea-2", "day": 1, "start": "16:30", "end": "17:00", "kind": "break", "title": "Tea Break" },
-  { "id": "d1-smart-cities", "day": 1, "start": "17:00", "end": "17:30", "kind": "activity", "title": "Smart Cities Membership Drive" },
+  { "id": "d1-smart-cities", "day": 1, "start": "17:00", "end": "17:30", "kind": "activity", "title": "IEEE Smart Cities Talk" },
   { "id": "d1-cultural", "day": 1, "start": "17:30", "end": "19:00", "kind": "activity", "title": "Cultural Evening", "hosts": ["NITC Band"] },
   { "id": "d1-dinner", "day": 1, "start": "19:00", "end": "20:00", "kind": "break", "title": "Dinner" },
   { "id": "d2-hike", "day": 2, "start": "06:00", "end": "08:00", "kind": "activity", "title": "Morning Hike" },
