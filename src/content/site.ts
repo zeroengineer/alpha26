@@ -69,7 +69,7 @@ export const site = {
     heading: 'The Programme',
     eyebrow: 'Careers and Ventures in the Age of AI',
     paragraphs: [
-      'Industry-led talks, hands-on workshops and an overnight build sprint bring 100 pre-final and final-year engineering students together with the people who hire, build and lead — preparing them for ventures, AI-shaped job roles and careers that stay relevant.',
+      'Industry-led talks, hands-on workshops and an overnight build sprint bring 100 engineering students from all branches and years together with the people who hire, build and lead — preparing them for ventures, AI-shaped job roles and careers that stay relevant.',
       'Everyone leaves with an AI-powered project and venture pitch, a personal career map and a network of professionals, founders and peers.',
     ],
     /** The five chapters of the programme (kept short on purpose: less scroll before the lineup, user request 2026-12-09). */

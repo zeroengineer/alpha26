@@ -15,7 +15,7 @@ export const GET: APIRoute = async () => {
     `- Organiser: ${site.committee}, ${site.organiser} (${site.shortOrganiser})`,
     features.dates ? `- Dates: ${site.dates.display}, 9:00 AM (12 Dec) to 5:00 PM (13 Dec) IST` : '',
     features.host ? `- Venue: ${host.name}, ${host.address}` : '',
-    '- Format: two-day residential programme for 100 pre-final and final-year engineering students from all branches',
+    '- Format: two-day residential programme for 100 engineering students from all branches and years',
     `- Programme: ${site.about.pillars.map((p) => p.title).join('; ')}`,
     features.registration
       ? `- Tickets: ${site.tickets.items.map((t) => `${t.name} ₹${t.price}`).join(', ')} — register at ${site.registrationUrl}`
