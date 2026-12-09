@@ -58,9 +58,6 @@ export const site = {
   dates: { start: '2026-12-12', end: '2026-12-13', display: '12 – 13 December 2026' },
   /** Snaptiqz permanent event link (never changes, unlike the custom-handle link). */
   registrationUrl: 'https://discover.snaptiqz.com/event/V6XxPRDV7w0rbfWiMa3rF',
-  /** Registrations close at this moment (IST). The hero counts down to it; afterwards every Register
-   *  link turns into "Registrations closed" (in the browser, and at build time for later builds). */
-  registration: { closes: '2026-12-10T00:00:00+05:30', display: '9 December 2026, 12:00 midnight IST', displayShort: '9 Dec, midnight IST' },
   socials: {
     instagram: { handle: 'ieeemalabarsubsection', url: 'https://www.instagram.com/ieeemalabarsubsection/' },
     linkedin: { handle: 'IEEE MSS', url: 'https://www.linkedin.com/company/ieee-mss/' },

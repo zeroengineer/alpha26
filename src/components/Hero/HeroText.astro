@@ -1,18 +1,13 @@
 ---
 /** Poster copy: caption and the event dates (+ CTA when flagged). The Instagram handle lives in Contact. */
 import { site, features } from '@/content/site';
-import Countdown from '@/components/Countdown/Countdown.astro';
-
-const open = Date.now() < Date.parse(site.registration.closes);
 ---
 <div class="hero__copy" data-hero-copy>
   <h1 class="hero__caption metal-text" data-caption>IEEE MSS ALPHA’26 - BUILT TO BECOME</h1>
 
   <div class="hero__bottom">
     <p class="hero__title display metal-text" data-title>{site.dates.display}</p>
-    {features.registration && <Countdown />}
-    {/* Once closed, the countdown's eyebrow says so and the pill goes (live: .is-closed via src/lib/registration.ts). */}
-    {features.registration && open && (
+    {features.registration && (
       <a class="hero__cta" href={site.registrationUrl} data-cta data-register>Register</a>
     )}
   </div>
@@ -68,7 +63,6 @@ const open = Date.now() < Date.parse(site.registration.closes);
     transition: background var(--dur-fast), border-color var(--dur-fast);
   }
   .hero__cta:hover { background: var(--surface-hover); border-color: var(--fg); }
-  .hero__cta.is-closed { display: none; }
   /* narrow screens: tighter tracking so both lines fit inside the viewport */
   @media (max-width: 640px) {
     .hero__caption { --cap-track: 0.28em; font-size: 0.56rem; }

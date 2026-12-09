@@ -8,8 +8,7 @@ export default function hero(section: HTMLElement): () => void {
   const copy = section.querySelector<HTMLElement>('[data-hero-copy]')!;
   const caption = section.querySelector<HTMLElement>('[data-caption]')!;
   const title = section.querySelector<HTMLElement>('[data-title]')!;
-  const countdown = section.querySelector<HTMLElement>('[data-countdown]');
-  const extras = Array.from(section.querySelectorAll<HTMLElement>('[data-countdown], [data-cta]'));
+  const extras = Array.from(section.querySelectorAll<HTMLElement>('[data-cta]'));
   const cue = section.querySelector<HTMLElement>('[data-cue]')!;
   const rm = reducedMotion();
 
@@ -64,7 +63,6 @@ export default function hero(section: HTMLElement): () => void {
           opacity: 0, ...soft(10), ease: 'power2.in', duration: 0.7,
           stagger: { each: 0.02, from: 'edges' },
         }, 0.12);
-      if (countdown) scrollTl.to(countdown, { opacity: 0, y: 8, ...soft(8), ease: 'power2.in', duration: 0.6 }, 0.16);
       scrollTl.scrollTrigger?.refresh();
     }, 2600); // after the entrance's tracking settle
   });
