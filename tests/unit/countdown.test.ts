@@ -5,8 +5,8 @@ import { site } from '@/content/site';
 const deadline = Date.parse(site.registration.closes);
 
 describe('registration deadline', () => {
-  it('is 9 Dec 2026, 4:00 PM IST (10:30 UTC)', () => {
-    expect(new Date(deadline).toISOString()).toBe('2026-12-09T10:30:00.000Z');
+  it('is midnight at the end of 9 Dec 2026 IST (18:30 UTC)', () => {
+    expect(new Date(deadline).toISOString()).toBe('2026-12-09T18:30:00.000Z');
   });
 });
 

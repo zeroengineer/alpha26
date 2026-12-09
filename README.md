@@ -78,7 +78,7 @@ public/fonts/             subset woff2 (regenerate with `npm run fonts:subset`)
 ```
 
 ## Launching hidden sections
-The dates, the lineup, the venue, the collaborators and registration are public. Sponsors and the session schedule are fully built but
+The dates, the lineup, the schedule, the venue, the collaborators and registration are public. Sponsors are fully built but
 **not rendered** (neither the section nor its nav link appears in the HTML) while their flag is off.
 
 1. Open `src/content/site.ts` and flip the flag(s) in `features` to `true`.
@@ -96,15 +96,15 @@ npm run e2e:launched               # Playwright suite for the launched layout
 | Flag | Section | Data |
 | --- | --- | --- |
 | `speakers` (on) | The Lineup (nav: Speakers): announced speakers + "Revealing soon" cards | `data/speakers.json`, `site.lineup.total` |
-| `schedule` | day/time session list under the lineup | `data/sessions.json` |
+| `schedule` (on) | The Schedule (nav: Schedule): two-day timetable, one panel per day; same start + end = parallel slot, `kind: "break"` rows dimmed | `data/sessions.json` (24-hour IST; `speakerIds` pull names from speakers.json, `hosts` for anyone else) |
 | `host` | The Venue (nav: Venue) | `content/organisers.ts` → `host` |
 | `sponsors` | sponsor tiers in Powered Together (nav: Partners) | `data/sponsors.json` |
-| `collaborators` (on) | collaborator tiles in Powered Together; the section shows if this or `sponsors` is on | `data/collaborators.json`, logos in `public/partners/` (white, single-colour) |
+| `collaborators` (on) | Collaborators, then Partners (entries with a `role`, e.g. "Registration Partner") in Powered Together; the section shows if this or `sponsors` is on | `data/collaborators.json`, logos in `public/partners/` |
 | `dates` (on) | dates in JSON-LD + schedule header (the hero always shows them) | `site.dates` |
 | `registration` | register CTA in hero + footer | `site.registrationUrl` |
 
 ## Revealing a speaker
-The lineup always shows `site.lineup.total` (10) cards: announced speakers first, the rest as "Revealing soon".
+The lineup always shows `site.lineup.total` (9) cards: announced speakers first, the rest as "Revealing soon".
 To announce the next one:
 
 1. Drop their photo in `src/assets/speakers/` (e.g. `jane-doe.jpg`). Photos stay in full colour.

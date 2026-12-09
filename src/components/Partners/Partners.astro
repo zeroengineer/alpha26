@@ -17,8 +17,13 @@ const tiers = [
   { key: 'community', label: 'Community' },
 ] as const;
 const logoSrc = (file: string) => `/partners/${file}`;
+// Entries with a role (Registration Partner, …) are partners, listed after the collaborators.
+const groups = [
+  { label: 'Collaborators', items: collaborators.filter((c) => !c.role) },
+  { label: 'Partners', items: collaborators.filter((c) => c.role) },
+].filter((g) => g.items.length > 0);
 ---
-<Section id="partners" heading="Powered Together" eyebrow={sponsors.length ? 'Sponsors & collaborators' : 'Collaborators'} station="partners" class="partners">
+<Section id="partners" heading="Powered Together" eyebrow={sponsors.length ? 'Sponsors & collaborators' : groups.length > 1 ? 'Partners & collaborators' : 'Collaborators'} station="partners" class="partners">
   {sponsors.length > 0 && (
   <div class="tiers" data-partners>
     {tiers.map((tier) => {
@@ -44,11 +49,11 @@ const logoSrc = (file: string) => `/partners/${file}`;
   </div>
   )}
 
-  {collaborators.length > 0 && (
-    <div class:list={['collab', { 'collab--solo': sponsors.length === 0 }]}>
-      {sponsors.length > 0 && <p class="section-no">Collaborators</p>}
-      <ul class="collab__grid" data-collab aria-label="Collaborators">
-        {collaborators.map((c) => (
+  {groups.map((g, gi) => (
+    <div class:list={['collab', { 'collab--solo': sponsors.length === 0 && gi === 0 }]}>
+      {(sponsors.length > 0 || groups.length > 1) && <p class="section-no collab__label">{g.label}</p>}
+      <ul class="collab__grid" data-collab aria-label={g.label}>
+        {g.items.map((c) => (
           <li class="collab__item">
             <div class="logo" data-logo>
               {c.url ? (
@@ -57,12 +62,15 @@ const logoSrc = (file: string) => `/partners/${file}`;
                 <img src={logoSrc(c.logo.src)} alt={c.logo.alt} loading="lazy" decoding="async" />
               )}
             </div>
-            <p class="collab__name eyebrow" aria-hidden="true">{c.name}</p>
+            <div class="collab__meta">
+              {c.role && <p class="collab__role">{c.role}</p>}
+              <p class="collab__name eyebrow" aria-hidden={c.role ? undefined : 'true'}>{c.name}</p>
+            </div>
           </li>
         ))}
       </ul>
     </div>
-  )}
+  ))}
 </Section>
 
 <style>
@@ -80,6 +88,9 @@ const logoSrc = (file: string) => `/partners/${file}`;
 
   .collab { display: grid; gap: var(--space-6); margin-top: clamp(4rem, 8vw, 6rem); }
   .collab--solo { margin-top: 0; }
+  .collab + .collab { margin-top: clamp(2.5rem, 5vw, 4rem); }
+  /* The group label sits over the α: give it the same dark pill treatment so it stays readable. */
+  .collab__label { justify-self: start; padding: var(--space-2) var(--space-3); background: rgba(0, 0, 0, 0.8); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
   .collab__grid { display: grid; gap: var(--space-4); grid-template-columns: repeat(4, minmax(0, 1fr)); }
   @media (max-width: 900px) { .collab__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); } }
   /* The whole item (logo + name) is one opaque panel, so the name stays readable over the α too. */
@@ -89,11 +100,13 @@ const logoSrc = (file: string) => `/partners/${file}`;
   .collab__item .logo { --tile-h: clamp(6.5rem, 11vw, 10rem); --tile-pad: var(--space-6); aspect-ratio: auto; grid-template-columns: minmax(0, 1fr); height: var(--tile-h); padding: var(--tile-pad); min-width: 0; }
   .collab__item .logo img { width: auto; height: auto; max-width: 100%; max-height: calc(var(--tile-h) - 2 * var(--tile-pad)); min-width: 0; }
   @media (max-width: 900px) { .collab__item .logo { --tile-pad: var(--space-4); } }
-  .collab__name { color: rgba(254, 254, 254, 0.78); padding: var(--space-3) var(--tile-pad, var(--space-6)); border-top: 1px solid var(--line); }
-  @media (max-width: 900px) { .collab__name { padding: var(--space-3) var(--space-4); } }
+  .collab__meta { display: grid; align-content: start; gap: var(--space-1); padding: var(--space-3) var(--tile-pad, var(--space-6)); border-top: 1px solid var(--line); min-width: 0; }
+  @media (max-width: 900px) { .collab__meta { padding: var(--space-3) var(--space-4); } }
+  .collab__role { color: var(--fg); font-size: 0.95rem; font-weight: 500; line-height: 1.25; }
+  .collab__name { color: rgba(254, 254, 254, 0.78); }
   /* small phones: long names ("SNAPTIQZ", "SECTION") must wrap inside a half-width tile */
   .collab__name { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
-  @media (max-width: 400px) { .collab__name { letter-spacing: 0.16em; padding-inline: var(--space-3); } }
+  @media (max-width: 400px) { .collab__name { letter-spacing: 0.16em; } .collab__meta { padding-inline: var(--space-3); } }
 </style>
 
 <script>

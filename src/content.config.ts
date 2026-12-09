@@ -24,16 +24,24 @@ const speakers = defineCollection({
   }),
 });
 
+/** The two-day timetable (flag: schedule). Times are 24-hour IST; rows sharing a start time are parallel. */
+const hhmm = z.string().regex(/^\d{2}:\d{2}$/);
 const sessions = defineCollection({
   loader: file('src/content/data/sessions.json'),
   schema: z.object({
     id: z.string(),
-    title: z.string(),
-    kind: z.enum(['keynote', 'workshop', 'panel', 'talk', 'networking']),
     day: z.number().int().min(1).max(2),
-    time: z.string(),
-    speakerIds: z.array(z.string()),
-    summary: z.string(),
+    start: hhmm,
+    end: hhmm,
+    /** session = a lineup session; break = tea/meals (shown dimmed); activity / ceremony = everything else. */
+    kind: z.enum(['session', 'break', 'activity', 'ceremony']),
+    label: z.string().optional(),
+    title: z.string(),
+    subtitle: z.string().optional(),
+    /** ids from speakers.json; names are taken from there */
+    speakerIds: z.array(z.string()).optional(),
+    /** people not in the lineup (ice-breaker hosts, the band) */
+    hosts: z.array(z.string()).optional(),
   }),
 });
 
@@ -50,7 +58,8 @@ const sponsors = defineCollection({
 
 const collaborators = defineCollection({
   loader: file('src/content/data/collaborators.json'),
-  schema: z.object({ id: z.string(), name: z.string(), logo: image, url: z.string().url().optional() }),
+  /** `role` (e.g. "Registration Partner") lists the entry under Partners with that title; without it, under Collaborators. */
+  schema: z.object({ id: z.string(), name: z.string(), role: z.string().optional(), logo: image, url: z.string().url().optional() }),
 });
 
 const pastEvents = defineCollection({

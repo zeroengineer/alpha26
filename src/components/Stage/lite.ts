@@ -45,6 +45,7 @@ const POSES: Record<string, Pose> = {
   // statement: through the bowl, behind the big line
   statement: pose({ ry: 6, x: 22, s: 2.5, depth: 1.8, op: 0.4 }),
   speakers: pose({ ry: 40, rx: 6, x: -14, s: 1.1, op: 0.35 }),
+  schedule: pose({ ry: -32, rx: 16, x: 14, s: 1.1, op: 0.3 }),
   venue: pose({ rx: 52, rz: -10, s: 1.1, op: 0.35 }),
   partners: pose({ ry: -58, rx: -6, x: 12, s: 1.05, op: 0.35 }),
   // team: seen from behind, off to the left

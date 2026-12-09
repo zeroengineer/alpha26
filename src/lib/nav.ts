@@ -12,6 +12,7 @@ export const SECTIONS: readonly NavItem[] = [
   { id: 'hero', label: 'Home' },
   { id: 'about', label: 'About' },
   { id: 'speakers', label: 'Speakers', flag: 'speakers' },
+  { id: 'schedule', label: 'Schedule', flag: 'schedule' },
   { id: 'venue', label: 'Venue', flag: 'host' },
   { id: 'partners', label: 'Partners', flag: ['sponsors', 'collaborators'] },
   { id: 'organisers', label: 'Organisers' },

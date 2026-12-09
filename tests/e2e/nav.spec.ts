@@ -3,21 +3,28 @@ import { test, expect } from '@playwright/test';
 test.describe('navigation', () => {
   test('renders only the launched sections and their links', async ({ page }) => {
     await page.goto('/');
-    for (const id of ['hero', 'about', 'speakers', 'venue', 'partners', 'organisers', 'contact']) {
+    for (const id of ['hero', 'about', 'speakers', 'schedule', 'venue', 'partners', 'organisers', 'contact']) {
       await expect(page.locator(`#${id}`)).toHaveCount(1);
     }
     await expect(page.locator('[data-nav-link="venue"]').first()).toBeAttached();
-    // sponsors are flagged off: partners shows the collaborators only
-    await expect(page.locator('#partners [data-collab] [data-logo]')).toHaveCount(4);
+    // sponsors are flagged off: partners shows the role partners and collaborators only
+    await expect(page.locator('#partners [data-collab] [data-logo]')).toHaveCount(5);
     await expect(page.locator('#partners [data-tier]')).toHaveCount(0);
   });
 
-  test('lineup shows announced speakers, fills to ten with teasers, and hides the schedule', async ({ page }) => {
+  test('lineup shows announced speakers, and fills to the lineup total with teasers', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('#speakers [data-speaker]')).toHaveCount(6);
-    await expect(page.locator('#speakers [data-teaser]')).toHaveCount(4);
-    await expect(page.locator('#speakers [data-slide]')).toHaveCount(10);
-    await expect(page.locator('#sessions')).toHaveCount(0);
+    await expect(page.locator('#speakers [data-speaker]')).toHaveCount(9);
+    await expect(page.locator('#speakers [data-teaser]')).toHaveCount(0);
+    await expect(page.locator('#speakers [data-slide]')).toHaveCount(9);
+  });
+
+  test('schedule lists both days, with the parallel workshops in one slot', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('#schedule [data-day]')).toHaveCount(2);
+    await expect(page.locator('#schedule [data-session]')).toHaveCount(18);
+    await expect(page.locator('#schedule .slot--parallel .item')).toHaveCount(2);
+    await expect(page.locator('#schedule')).toContainText('Solomon Staby');
   });
 
   test('nav link scrolls to its section', async ({ page, isMobile }) => {

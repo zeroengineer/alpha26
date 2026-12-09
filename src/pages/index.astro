@@ -6,6 +6,7 @@ import Prelude from '@/components/Prelude/Prelude.astro';
 import About from '@/components/About/About.astro';
 import Organisers from '@/components/Organisers/Organisers.astro';
 import Speakers from '@/components/Speakers/Speakers.astro';
+import Schedule from '@/components/Schedule/Schedule.astro';
 import Venue from '@/components/Venue/Venue.astro';
 import Partners from '@/components/Partners/Partners.astro';
 import Footer from '@/components/Footer/Footer.astro';
@@ -22,6 +23,7 @@ import { features } from '@/content/site';
 
     {/* Launch-gated sections: not rendered at all until their flag in src/content/site.ts is true */}
     {features.speakers && <Speakers />}
+    {features.schedule && <Schedule />}
     {features.host && <Venue />}
     {(features.sponsors || features.collaborators) && <Partners />}
 

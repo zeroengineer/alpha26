@@ -19,8 +19,8 @@ export const features = {
   dates: on('dates', true),
   /** "The Lineup" — announced speakers plus "Revealing soon" cards up to site.lineup.total. */
   speakers: on('speakers', true),
-  /** The day/time session schedule under the lineup (off until timings are confirmed). */
-  schedule: on('schedule', false),
+  /** "The Schedule" — the two-day timetable (data/sessions.json), its own section after the lineup. */
+  schedule: on('schedule', true),
   /** "The Venue" — host institution. */
   host: on('host', true),
   /** "Powered Together" — sponsors tiers. */
@@ -54,13 +54,13 @@ export const site = {
   /** Ticket prices (early bird) in INR and when sales opened. */
   tickets: { currency: 'INR', validFrom: '2026-11-25T00:00:00+05:30', items: [{ name: 'IEEE Member', price: 700 }, { name: 'Non-IEEE Member', price: 900 }] },
   /** Speakers announced one by one: the lineup shows this many cards, unannounced ones as "Revealing soon". */
-  lineup: { total: 10 },
+  lineup: { total: 9 },
   dates: { start: '2026-12-12', end: '2026-12-13', display: '12 – 13 December 2026' },
   /** Snaptiqz permanent event link (never changes, unlike the custom-handle link). */
   registrationUrl: 'https://discover.snaptiqz.com/event/V6XxPRDV7w0rbfWiMa3rF',
   /** Registrations close at this moment (IST). The hero counts down to it; afterwards every Register
    *  link turns into "Registrations closed" (in the browser, and at build time for later builds). */
-  registration: { closes: '2026-12-09T16:00:00+05:30', display: '9 December 2026, 4:00 PM IST', displayShort: '9 Dec, 4:00 PM IST' },
+  registration: { closes: '2026-12-10T00:00:00+05:30', display: '9 December 2026, 12:00 midnight IST', displayShort: '9 Dec, midnight IST' },
   socials: {
     instagram: { handle: 'ieeemalabarsubsection', url: 'https://www.instagram.com/ieeemalabarsubsection/' },
     linkedin: { handle: 'IEEE MSS', url: 'https://www.linkedin.com/company/ieee-mss/' },
@@ -69,16 +69,16 @@ export const site = {
     heading: 'The Programme',
     eyebrow: 'Careers and Ventures in the Age of AI',
     paragraphs: [
-      "ALPHA '26 responds on three fronts: showing budding entrepreneurs how to build ventures with AI, training students for job roles that have evolved with AI, and guiding them towards careers that stay relevant as AI advances. Industry-led talks, hands-on workshops and an overnight build sprint bring 100 pre-final and final-year students from all engineering branches together with the people who hire, build and lead.",
-      'Every participant leaves with more than a certificate: an AI-powered project and venture pitch built on a real industry problem, a personal career map, and a network of professionals, founders and peers from other branches and colleges.',
+      'Industry-led talks, hands-on workshops and an overnight build sprint bring 100 pre-final and final-year engineering students together with the people who hire, build and lead — preparing them for ventures, AI-shaped job roles and careers that stay relevant.',
+      'Everyone leaves with an AI-powered project and venture pitch, a personal career map and a network of professionals, founders and peers.',
     ],
-    /** The five chapters of the programme, from the event plan (three tracks, the sprint, the meetup). */
+    /** The five chapters of the programme (kept short on purpose: less scroll before the lineup, user request 2026-12-09). */
     pillars: [
-      { title: 'Entrepreneurship with AI', text: 'Founders show how to use AI to identify problems, validate ideas, build prototypes and run lean ventures with small teams.' },
-      { title: 'Job roles evolved with AI', text: 'Industry professionals explain how roles work today; practitioner-led workshops train you in the AI skills those roles demand.' },
-      { title: 'Careers that stay relevant', text: 'Core and field engineering, hardware, power, infrastructure and manufacturing: what employers look for and how to prepare.' },
-      { title: 'AI Venture Sprint', text: 'An overnight sprint. Cross-branch teams build a working prototype on a real industry problem, mentored through the night, and pitch it to an industry jury.' },
-      { title: 'Industry meetup & networking', text: 'A meetup with professionals and founders, a dedicated session with young professionals, and a career mapping session to set your target role and next steps.' },
+      { title: 'Entrepreneurship with AI', text: 'Use AI to find problems, validate ideas and build lean ventures.' },
+      { title: 'Job roles evolved with AI', text: 'How roles work today, and hands-on training in the AI skills they demand.' },
+      { title: 'Careers that stay relevant', text: 'Core and field engineering: what employers look for and how to prepare.' },
+      { title: 'AI Venture Sprint', text: 'An overnight, mentored build on a real industry problem, pitched to a jury.' },
+      { title: 'Industry meetup & networking', text: 'Meet professionals and founders, and map your target role and next steps.' },
     ],
     facts: [
       { value: '02', label: 'Days' },

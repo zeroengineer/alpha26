@@ -1,6 +1,7 @@
 [
+  { "id": "lifeful", "name": "Lifeful Wellness Studio", "role": "Mental Wellness Partner", "logo": { "src": "lifeful.png", "alt": "Lifeful Wellness Studio" } },
+  { "id": "snaptiqz", "name": "Snaptiqz", "role": "Registration Partner", "logo": { "src": "snaptiqz.svg", "alt": "Snaptiqz" } },
   { "id": "ieee-kerala-section", "name": "IEEE Kerala Section", "logo": { "src": "ieee-kerala-section.png", "alt": "IEEE Kerala Section" } },
   { "id": "ieee-yp-kerala", "name": "IEEE Young Professionals Kerala Section", "logo": { "src": "ieee-yp-kerala.png", "alt": "IEEE Young Professionals Kerala Section" } },
-  { "id": "ieee-smart-cities", "name": "IEEE Smart Cities", "logo": { "src": "ieee-smart-cities.png", "alt": "IEEE Smart Cities" } },
-  { "id": "snaptiqz", "name": "Snaptiqz", "logo": { "src": "snaptiqz.svg", "alt": "Snaptiqz" } }
+  { "id": "ieee-smart-cities", "name": "IEEE Smart Cities", "logo": { "src": "ieee-smart-cities.png", "alt": "IEEE Smart Cities" } }
 ]

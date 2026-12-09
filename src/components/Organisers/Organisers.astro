@@ -22,9 +22,9 @@ const gallery = await Promise.all(
 );
 /** collage placement: [column start, span, top offset (vh), speed] on a 12-column field */
 const collage: [number, number, number, number][] = [
-  [1, 5, 0, 0.9], [8, 4, 10, 1.18], [3, 3, 6, 1.05], [7, 5, 2, 0.86],
-  [1, 4, 14, 1.2], [6, 3, 0, 0.94], [10, 3, 18, 1.1], [2, 5, 4, 0.88],
-  [8, 4, 0, 1.16], [4, 4, 12, 0.98],
+  [1, 5, 0, 0.9], [8, 4, 5, 1.18], [3, 3, 3, 1.05], [7, 5, 1, 0.86],
+  [1, 4, 7, 1.2], [6, 3, 0, 0.94], [10, 3, 9, 1.1], [2, 5, 2, 0.88],
+  [8, 4, 0, 1.16], [4, 4, 6, 0.98],
 ];
 ---
 <Section id="organisers" heading={organisers.heading} eyebrow={organisers.eyebrow} align="right" station="team" class="org">
@@ -124,7 +124,7 @@ const collage: [number, number, number, number][] = [
   .team__link--static { color: var(--fg-dim); }
 
   /* ---- Blocks ---- */
-  .block { margin-top: clamp(10rem, 30vh, 20rem); }
+  .block { margin-top: clamp(6rem, 16vh, 10rem); }
   .block__head { display: grid; gap: var(--space-4); margin-bottom: clamp(4rem, 12vh, 8rem); }
   .block__head--center { justify-items: center; text-align: center; }
   .block__title {
@@ -134,7 +134,7 @@ const collage: [number, number, number, number][] = [
   .block__title :global(.line) { background: inherit; -webkit-background-clip: text; background-clip: text; }
 
   /* ---- Track Record: alternating, depth-split entries ---- */
-  .events { display: grid; gap: clamp(8rem, 24vh, 16rem); }
+  .events { display: grid; gap: clamp(4rem, 12vh, 7rem); }
   .event { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: center; column-gap: var(--space-8); }
   .event__media { grid-column: 1 / span 6; aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid var(--line); }
   .event__body { grid-column: 8 / span 4; display: grid; gap: var(--space-3); text-shadow: 0 0 22px #000; }
@@ -157,16 +157,16 @@ const collage: [number, number, number, number][] = [
   }
 
   /* ---- In Frames: floating collage ---- */
-  .collage { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-6); row-gap: clamp(3rem, 10vh, 7rem); align-items: start; }
+  .collage { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-6); row-gap: clamp(1.5rem, 4vh, 3rem); align-items: start; }
   .frame { grid-column: var(--col) / span var(--span); margin-top: var(--top); }
   .frame:nth-child(3n + 2) .frame__btn { aspect-ratio: 3 / 4; }
   .frame__btn { display: block; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
   .frame__btn :global(img) { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.05); transition: transform 1.2s var(--ease-out), filter 0.6s; }
   .frame__btn:hover :global(img), .frame__btn:focus-visible :global(img) { transform: scale(1.05); filter: grayscale(0) contrast(1); }
   @media (max-width: 760px) {
-    .block { margin-top: 8rem; }
-    .events { gap: 6rem; }
-    .collage { row-gap: 1.5rem; }
+    .block { margin-top: 5rem; }
+    .events { gap: 3.5rem; }
+    .collage { row-gap: 1rem; }
     .frame { grid-column: 1 / -1; margin-top: 0; }
     .frame:nth-child(even) { grid-column: 4 / -1; }
   }

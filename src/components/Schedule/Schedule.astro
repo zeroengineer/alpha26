@@ -1,0 +1,102 @@
+---
+/**
+ * The Schedule (flag: schedule). The two-day timetable from src/content/data/sessions.json, one opaque
+ * panel per day so it stays readable where the α passes behind. Rows that share a start time are parallel
+ * and share one time cell. Breaks and meals are kept but dimmed. Speaker names come from speakers.json.
+ */
+import { getCollection } from 'astro:content';
+import Section from '@/components/Section/Section.astro';
+import { site } from '@/content/site';
+import { timeRange } from '@/lib/schedule';
+
+const speakers = new Map((await getCollection('speakers')).map((s) => [s.id, s.data.name]));
+const sessions = (await getCollection('sessions')).map((s) => s.data);
+const dayDates = [new Date(`${site.dates.start}T00:00:00+05:30`)];
+dayDates.push(new Date(dayDates[0].getTime() + 86_400_000));
+const dayLabel = (d: Date) => d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'Asia/Kolkata' });
+
+const days = [1, 2].map((day) => {
+  const rows = sessions.filter((s) => s.day === day).sort((a, b) => a.start.localeCompare(b.start));
+  // parallel sessions (same start + end) share one slot
+  const slots: (typeof rows)[] = [];
+  for (const r of rows) {
+    const last = slots.at(-1);
+    if (last && last[0].start === r.start && last[0].end === r.end) last.push(r);
+    else slots.push([r]);
+  }
+  return { day, date: dayLabel(dayDates[day - 1]), slots };
+});
+const people = (s: (typeof sessions)[number]) => [...(s.speakerIds ?? []).map((id) => speakers.get(id) ?? id), ...(s.hosts ?? [])];
+---
+<Section id="schedule" heading="The Schedule" eyebrow={`Two days · ${site.dates.display}`} station="schedule" class="schedule">
+  <div class="days">
+    {days.map(({ day, date, slots }) => (
+      <section class="day" aria-labelledby={`day-${day}`} data-day>
+        <h3 class="day__title" id={`day-${day}`}>
+          <span class="day__no">Day {String(day).padStart(2, '0')}</span>
+          <span class="day__date">{date}</span>
+        </h3>
+        <ol class="day__list">
+          {slots.map((slot) => {
+            const first = slot[0];
+            const isBreak = slot.every((s) => s.kind === 'break');
+            return (
+              <li class:list={['slot', { 'slot--break': isBreak, 'slot--parallel': slot.length > 1 }]} data-session>
+                <p class="slot__time">{timeRange(first.start, first.end)}</p>
+                <div class="slot__body">
+                  {slot.map((s) => (
+                    <div class="item">
+                      {s.label && <p class="item__label eyebrow">{s.label}</p>}
+                      <p class:list={['item__title', { 'item__title--named': s.kind === 'session' }]}>{s.title}</p>
+                      {s.subtitle && <p class="item__subtitle">{s.subtitle}</p>}
+                      {people(s).length > 0 && <p class="item__people">{people(s).join(' · ')}</p>}
+                    </div>
+                  ))}
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+    ))}
+  </div>
+  <p class="schedule__note">Times are IST and may shift slightly on the day.</p>
+</Section>
+
+<style>
+  .days { display: grid; gap: var(--space-8); align-items: start; }
+  @media (min-width: 900px) { .days { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  /* Opaque, blurred panels: the α passes behind this section and must not show through the text. */
+  .day { border: 1px solid var(--line); background: rgba(0, 0, 0, 0.8); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); padding: var(--space-6) var(--space-6) var(--space-2); min-width: 0; }
+  @media (max-width: 900px) { .day { padding: var(--space-4) var(--space-4) var(--space-1); } }
+  .day__title { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-4); padding-bottom: var(--space-4); border-bottom: 1px solid var(--line-strong); }
+  .day__no { font-family: var(--font-mono); font-size: var(--text-sm); letter-spacing: 0.2em; text-transform: uppercase; }
+  .day__date { font-size: var(--text-sm); font-weight: 300; color: rgba(254, 254, 254, 0.75); }
+
+  .slot { display: grid; grid-template-columns: 10.5rem minmax(0, 1fr); gap: var(--space-4); padding-block: var(--space-6); border-bottom: 1px solid var(--line); opacity: 0; }
+  .slot:last-child { border-bottom: 0; }
+  @media (max-width: 480px) { .slot { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); } }
+  .slot__time { font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.08em; color: rgba(254, 254, 254, 0.8); padding-top: 0.25em; white-space: nowrap; }
+  .slot__body { display: grid; gap: var(--space-4); min-width: 0; }
+  .slot--parallel .item + .item { padding-top: var(--space-4); border-top: 1px dashed var(--line); }
+
+  .item { display: grid; gap: var(--space-1); min-width: 0; }
+  .item__label { color: rgba(254, 254, 254, 0.7); }
+  .item__title { font-size: var(--text-base); font-weight: 400; color: rgba(254, 254, 254, 0.92); }
+  /* lineup sessions read like the speaker cards: Sora, bold, uppercase */
+  .item__title--named { font-size: var(--text-lg); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; line-height: 1.1; color: var(--fg); }
+  .item__subtitle { font-size: var(--text-sm); font-weight: 300; color: rgba(254, 254, 254, 0.8); }
+  .item__people { margin-top: var(--space-1); font-size: var(--text-sm); color: var(--fg); }
+
+  /* tea, meals: kept for the timeline, but quiet */
+  .slot--break { padding-block: var(--space-3); }
+  .slot--break .slot__time, .slot--break .item__title { color: rgba(254, 254, 254, 0.45); font-size: var(--text-xs); }
+  .slot--break .item__title { font-family: var(--font-mono); letter-spacing: 0.16em; text-transform: uppercase; }
+
+  .schedule__note { margin-top: var(--space-6); font-size: var(--text-xs); color: rgba(254, 254, 254, 0.7); text-shadow: 0 0 12px #000, 0 0 24px #000; }
+</style>
+
+<script>
+  import { defineIsland } from '@/lib/island';
+  defineIsland('#schedule', () => import('./island'));
+</script>

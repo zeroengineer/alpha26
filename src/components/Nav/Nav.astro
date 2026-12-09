@@ -91,7 +91,7 @@ const regOpen = features.registration && !left.closed;
 <style>
   .nav {
     position: fixed; inset: 0 0 auto 0; z-index: var(--z-nav);
-    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+    display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: var(--space-6); align-items: center;
     height: var(--nav-h); padding-inline: var(--gutter);
     opacity: 0; transition: background var(--dur-fast), border-color var(--dur-fast);
     border-bottom: 1px solid transparent;
@@ -154,7 +154,8 @@ const regOpen = features.registration && !left.closed;
   }
   .nav__ieee img { height: clamp(1.8rem, 3vw, 2.9rem); width: auto; }
 
-  .nav__links ul { display: flex; gap: clamp(1rem, 2.4vw, 2.5rem); }
+  .nav__links { justify-self: center; min-width: 0; }
+  .nav__links ul { display: flex; gap: clamp(0.75rem, 1.7vw, 2.5rem); }
   .nav__links a {
     position: relative; display: block; padding: 0.4em 0.1em;
     font-size: var(--text-xs); font-weight: 500; letter-spacing: var(--track-nav); text-transform: uppercase;
@@ -165,6 +166,8 @@ const regOpen = features.registration && !left.closed;
     background: var(--fg); transform: translateX(-50%) scale(0); transition: transform 0.3s var(--ease-out);
   }
   .nav__links a:hover, .nav__links a.is-active { color: var(--fg); }
+  /* eight links + Register must fit from the burger breakpoint up: tighten the tracking on narrower desktops */
+  @media (max-width: 1320px) { .nav__links a { letter-spacing: 0.1em; } }
   .nav__links a.is-active::after { transform: translateX(-50%) scale(1); }
 
   .nav__toggle {
@@ -201,7 +204,8 @@ const regOpen = features.registration && !left.closed;
   .menu__transit-bar { width: min(50vw, 12rem); height: 1px; background: var(--line); overflow: hidden; }
   .menu__transit-bar i { display: block; height: 100%; background: var(--fg); transform: scaleX(0); transform-origin: left; }
 
-  @media (max-width: 860px) {
+  /* 8 section links need ~1240px beside the brand and Register; below that the menu button takes over */
+  @media (max-width: 1239px) {
     .nav { grid-template-columns: 1fr auto auto; }
     .nav__links { display: none; }
     .nav__toggle { display: grid; }
@@ -210,7 +214,7 @@ const regOpen = features.registration && !left.closed;
   @media (max-width: 400px) {
     .nav__ieee { display: none; } /* phones: room for brand + Register + menu */
   }
-  @media (min-width: 861px) {
+  @media (min-width: 1240px) {
     .menu { display: none !important; }
   }
   /* smallest phones: brand, Register and the menu button have to share 320px */

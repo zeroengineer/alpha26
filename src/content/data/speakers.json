@@ -98,5 +98,56 @@
       "title": "The AI Revolution",
       "subtitle": "Reshaping the World, Redefining Careers"
     }
+  },
+  {
+    "id": "neeraj-ipe",
+    "name": "Neeraj Ipe",
+    "role": "Team Lead",
+    "org": "Accenture Song",
+    "photo": {
+      "src": "neeraj-ipe.jpeg",
+      "alt": "Neeraj Ipe",
+      "position": "45% 30%"
+    },
+    "session": {
+      "kind": "workshop",
+      "label": "Hands-on Workshop",
+      "title": "Autom8",
+      "subtitle": "Building Automated Workflows for Everyday Tasks"
+    }
+  },
+  {
+    "id": "arya-kolleri",
+    "name": "Arya Kolleri",
+    "role": "Consultant Psychologist",
+    "org": "Lifeful",
+    "photo": {
+      "src": "arya-kolleri.jpeg",
+      "alt": "Arya Kolleri",
+      "position": "45% 35%"
+    },
+    "session": {
+      "kind": "talk",
+      "label": "Wellness Session",
+      "title": "Spark",
+      "subtitle": "From Exam Fear to Fearless Focus"
+    }
+  },
+  {
+    "id": "haripriya-a",
+    "name": "Haripriya A.",
+    "role": "Consultant Psychologist",
+    "org": "Lifeful",
+    "photo": {
+      "src": "haripriya-a.jpeg",
+      "alt": "Haripriya A.",
+      "position": "50% 35%"
+    },
+    "session": {
+      "kind": "talk",
+      "label": "Wellness Session",
+      "title": "Spark",
+      "subtitle": "From Exam Fear to Fearless Focus"
+    }
   }
 ]

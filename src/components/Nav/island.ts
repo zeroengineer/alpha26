@@ -180,7 +180,7 @@ export default function nav(bar: HTMLElement): void {
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && menuOpen) closeMenu();
   });
-  window.matchMedia('(min-width: 861px)').addEventListener('change', (e) => {
+  window.matchMedia('(min-width: 1240px)').addEventListener('change', (e) => {
     if (e.matches && menuOpen) closeMenu();
   });
 

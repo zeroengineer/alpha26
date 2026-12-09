@@ -39,6 +39,7 @@ export const STATIONS: Record<string, Pose> = {
   // statement: fly through the bowl of the α
   statement: pose({ cam: [-0.35, 0.05, 0.9], target: [-0.35, 0.05, -6], chrome: 0.9, wire: 0.6, crowd: 1 }),
   speakers: pose({ cam: [-2.2, 0.8, 6.2], target: [-1, 0, 0], alphaPos: [-2.2, 0, 0], alphaRotY: 0.7, wire: 0.5 }),
+  schedule: pose({ cam: [2.4, 1.6, 6.6], target: [0.8, 0, 0], alphaPos: [2.4, 0, 0], alphaRotY: -0.55, chrome: 0.6, wire: 0.6 }),
   venue: pose({ cam: [0, 4.6, 5.2], target: [0, -0.4, 0], alphaRotY: -0.3, chrome: 0.5, wire: 0.8 }),
   partners: pose({ cam: [2.8, -0.6, 6], target: [0.6, 0, 0], alphaPos: [1.8, 0, 0], alphaRotY: -1.1, wire: 0.5 }),
   // team: seen from behind, off to the left

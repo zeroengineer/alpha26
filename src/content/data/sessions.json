@@ -1,7 +1,21 @@
 [
-  { "id": "s1", "title": "Engineering in the Age of AI", "kind": "keynote", "day": 1, "time": "09:30", "speakerIds": ["speaker-1"], "summary": "How roles are being redrawn and what the next graduate cohort needs to carry into the room." },
-  { "id": "s2", "title": "Hands-on: Shipping with LLMs", "kind": "workshop", "day": 1, "time": "11:30", "speakerIds": ["speaker-2"], "summary": "Build, evaluate and deploy a small AI-powered feature end to end." },
-  { "id": "s3", "title": "What Hiring Panels Actually Look For", "kind": "panel", "day": 1, "time": "16:00", "speakerIds": ["speaker-3", "speaker-4"], "summary": "Recruiters and engineering leads on portfolios, interviews and the signals that matter." },
-  { "id": "s4", "title": "Career Pathways Beyond the Obvious", "kind": "talk", "day": 2, "time": "10:00", "speakerIds": ["speaker-3"], "summary": "Product, research, founding, consulting — mapping where an engineering degree can go." },
-  { "id": "s5", "title": "Industry Mixer", "kind": "networking", "day": 2, "time": "17:00", "speakerIds": [], "summary": "Open-floor conversations with every professional on site." }
+  { "id": "d1-inauguration", "day": 1, "start": "09:00", "end": "10:00", "kind": "ceremony", "title": "Inauguration" },
+  { "id": "d1-ice-breaking", "day": 1, "start": "10:00", "end": "11:00", "kind": "activity", "title": "Ice Breaking" },
+  { "id": "d1-tea-1", "day": 1, "start": "11:00", "end": "11:15", "kind": "break", "title": "Tea Break" },
+  { "id": "d1-rewired", "day": 1, "start": "11:30", "end": "12:30", "kind": "session", "label": "Talk Session", "title": "Rewired", "subtitle": "AI, the New World of Work & Your Unfair Advantage", "speakerIds": ["seethu-bhaskaran"] },
+  { "id": "d1-lunch", "day": 1, "start": "12:30", "end": "13:30", "kind": "break", "title": "Lunch" },
+  { "id": "d1-aivolve", "day": 1, "start": "13:30", "end": "16:30", "kind": "session", "label": "Workshop 1 · Parallel", "title": "AIvolve", "subtitle": "Generative AI: Where Do We Stand Now?", "speakerIds": ["solomon-staby"] },
+  { "id": "d1-autom8", "day": 1, "start": "13:30", "end": "16:30", "kind": "session", "label": "Workshop 2 · Parallel", "title": "Autom8", "subtitle": "Building Automated Workflows for Everyday Tasks", "speakerIds": ["neeraj-ipe"] },
+  { "id": "d1-tea-2", "day": 1, "start": "16:30", "end": "17:00", "kind": "break", "title": "Tea Break" },
+  { "id": "d1-smart-cities", "day": 1, "start": "17:00", "end": "17:30", "kind": "activity", "title": "Smart Cities Membership Drive" },
+  { "id": "d1-cultural", "day": 1, "start": "17:30", "end": "19:00", "kind": "activity", "title": "Cultural Evening", "hosts": ["NITC Band"] },
+  { "id": "d1-dinner", "day": 1, "start": "19:00", "end": "20:00", "kind": "break", "title": "Dinner" },
+  { "id": "d2-hike", "day": 2, "start": "06:00", "end": "08:00", "kind": "activity", "title": "Morning Hike" },
+  { "id": "d2-breakfast", "day": 2, "start": "08:30", "end": "09:30", "kind": "break", "title": "Breakfast" },
+  { "id": "d2-nextgen", "day": 2, "start": "09:30", "end": "11:00", "kind": "session", "label": "Talk Session", "title": "NextGen", "subtitle": "How AI is Transforming Engineering Careers & How to Stand Out in the Industry", "speakerIds": ["nithesh-narayanan"] },
+  { "id": "d2-break", "day": 2, "start": "11:00", "end": "11:30", "kind": "break", "title": "Break" },
+  { "id": "d2-ai-revolution", "day": 2, "start": "11:30", "end": "12:30", "kind": "session", "label": "Panel Discussion", "title": "The AI Revolution", "subtitle": "Reshaping the World, Redefining Careers & Unlocking Opportunities", "speakerIds": ["shahim-baker", "rahul-satheesh", "dinoy-johny"] },
+  { "id": "d2-lunch", "day": 2, "start": "12:30", "end": "13:30", "kind": "break", "title": "Lunch" },
+  { "id": "d2-spark", "day": 2, "start": "13:30", "end": "14:30", "kind": "session", "label": "Mental Wellness", "title": "Spark", "subtitle": "From Exam Fear to Fearless Focus", "speakerIds": ["arya-kolleri", "haripriya-a"] },
+  { "id": "d2-closing", "day": 2, "start": "14:30", "end": "15:30", "kind": "ceremony", "title": "Closing Ceremony & Sprint Winners Announcement" }
 ]

@@ -2,26 +2,22 @@
 /**
  * The Lineup (flag: speakers). Speaker cards scattered across the field at different depths: the
  * announced speakers (src/content/data/speakers.json) first, then "Revealing soon" cards up to
- * site.lineup.total. The day/time schedule below is gated separately by features.schedule.
+ * site.lineup.total. The timetable is its own section (Schedule.astro).
  */
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import Section from '@/components/Section/Section.astro';
-import { site, features } from '@/content/site';
+import { site } from '@/content/site';
 import { resolveImage } from '@/lib/images';
 import { ALPHA_PATH, ALPHA_VIEWBOX } from '@/assets/alpha/alpha-path';
 
 const speakers = (await getCollection('speakers')).map((s) => s.data);
-const sessions = (await getCollection('sessions')).map((s) => s.data).sort((a, b) => a.day - b.day || a.time.localeCompare(b.time));
-const days = [...new Set(sessions.map((s) => s.day))];
-const byId = new Map(speakers.map((s) => [s.id, s]));
 const teasers = Array.from({ length: Math.max(0, site.lineup.total - speakers.length) }, (_, i) => String(speakers.length + i + 1).padStart(2, '0'));
 const speeds = [0.9, 1.15, 0.97, 1.22];
-const kindLabel: Record<string, string> = { keynote: 'Keynote', workshop: 'Workshop', panel: 'Panel', talk: 'Talk', networking: 'Networking' };
 ---
 <Section id="speakers" heading="The Lineup" eyebrow="Speakers & sessions" station="speakers" align="right" class="lineup">
   <div class="block" id="lineup">
-    <p class="block__lede" data-soft>Ten professionals, announced one by one — and the sessions they are bringing.</p>
+    <p class="block__lede" data-soft>Nine professionals and the sessions they are bringing.</p>
     <ul class="lineup__grid">
       {speakers.map((sp, i) => (
         <li class="speaker" data-slide data-soft data-speaker={sp.id} data-speed={speeds[i % 4]}>
@@ -60,38 +56,6 @@ const kindLabel: Record<string, string> = { keynote: 'Keynote', workshop: 'Works
     </ul>
   </div>
 
-  {features.schedule && (
-  <div class="block" id="sessions">
-    <header class="block__head">
-      <div>
-        <p class="section-no">Schedule{features.dates && <span class="block__eyebrow"> · {site.dates.display}</span>}</p>
-        <h3 class="block__title metal-text">Sessions</h3>
-      </div>
-    </header>
-    <div class="days">
-      {days.map((day) => (
-        <section class="day" aria-labelledby={`day-${day}`}>
-          <h4 class="day__title" id={`day-${day}`}><span class="day__no">Day {String(day).padStart(2, '0')}</span></h4>
-          <ol class="day__list">
-            {sessions.filter((s) => s.day === day).map((s) => (
-              <li class="session" data-session>
-                <time class="session__time">{s.time}</time>
-                <div class="session__body">
-                  <p class="session__kind eyebrow">{kindLabel[s.kind] ?? s.kind}</p>
-                  <h5 class="session__title">{s.title}</h5>
-                  <p class="session__summary">{s.summary}</p>
-                  {s.speakerIds.length > 0 && (
-                    <p class="session__speakers">{s.speakerIds.map((id) => byId.get(id)?.name).filter(Boolean).join(' · ')}</p>
-                  )}
-                </div>
-              </li>
-            ))}
-          </ol>
-        </section>
-      ))}
-    </div>
-  </div>
-  )}
 </Section>
 
 <style>
@@ -131,17 +95,6 @@ const kindLabel: Record<string, string> = { keynote: 'Keynote', workshop: 'Works
   .soon__no { position: absolute; left: var(--space-4); bottom: var(--space-3); font-family: var(--font-mono); font-size: var(--text-sm); letter-spacing: 0.2em; color: rgba(254, 254, 254, 0.72); }
   .speaker__link { margin-top: var(--space-3); font-size: var(--text-sm); }
 
-  /* Sessions */
-  .days { display: grid; gap: var(--space-12); }
-  @media (min-width: 900px) { .days { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8); } }
-  .day__title { padding-bottom: var(--space-4); border-bottom: 1px solid var(--line-strong); }
-  .day__no { font-family: var(--font-mono); font-size: var(--text-sm); letter-spacing: 0.2em; text-transform: uppercase; }
-  .session { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: var(--space-4); padding-block: var(--space-6); border-bottom: 1px solid var(--line); opacity: 0; }
-  .session__time { font-family: var(--font-mono); font-size: var(--text-sm); letter-spacing: 0.1em; color: var(--fg-dim); padding-top: 0.2em; }
-  .session__body { display: grid; gap: var(--space-2); }
-  .session__title { font-size: var(--text-lg); font-weight: 500; }
-  .session__summary { font-size: var(--text-sm); font-weight: 300; color: var(--fg-dim); }
-  .session__speakers { font-size: var(--text-sm); }
 </style>
 
 <script>
