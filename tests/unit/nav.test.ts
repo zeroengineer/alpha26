@@ -5,9 +5,9 @@ import { features, type Features } from '@/content/site';
 const allOn: Features = { dates: true, speakers: true, schedule: true, host: true, sponsors: true, collaborators: true, registration: true };
 
 describe('launch flags', () => {
-  it('ship with the dates, lineup, schedule, venue, collaborators and registration public', () => {
+  it('ship with the dates, lineup, schedule, venue, collaborators public, and registration closed after the event', () => {
     if (import.meta.env.ALPHA_FLAGS) return; // build-time override in use
-    expect(features).toEqual({ dates: true, speakers: true, schedule: true, host: true, sponsors: false, collaborators: true, registration: true });
+    expect(features).toEqual({ dates: true, speakers: true, schedule: true, host: true, sponsors: false, collaborators: true, registration: false });
   });
 });
 

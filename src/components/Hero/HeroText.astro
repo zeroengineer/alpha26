@@ -7,8 +7,10 @@ import { site, features } from '@/content/site';
 
   <div class="hero__bottom">
     <p class="hero__title display metal-text" data-title>{site.dates.display}</p>
-    {features.registration && (
+    {features.registration ? (
       <a class="hero__cta" href={site.registrationUrl} data-cta data-register>Register</a>
+    ) : (
+      <p class="hero__thanks" data-cta>Thank you for being part of it</p>
     )}
   </div>
 </div>
@@ -63,9 +65,11 @@ import { site, features } from '@/content/site';
     transition: background var(--dur-fast), border-color var(--dur-fast);
   }
   .hero__cta:hover { background: var(--surface-hover); border-color: var(--fg); }
+  .hero__thanks { font-size: var(--text-sm); letter-spacing: var(--track-eyebrow); text-transform: uppercase; padding: 0.9em 0; margin: 0; }
   /* narrow screens: tighter tracking so both lines fit inside the viewport */
   @media (max-width: 640px) {
     .hero__caption { --cap-track: 0.28em; font-size: 0.56rem; }
     .hero__title { --title-track: 0.26em; font-size: calc(var(--copy-w) * 0.044); }
+    .hero__thanks { letter-spacing: 0.14em; font-size: 0.7rem; }
   }
 </style>

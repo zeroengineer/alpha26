@@ -12,10 +12,12 @@ import mss from '@/assets/brand/ieee-mss-lockup.png';
 import ieee from '@/assets/brand/ieee.png';
 const year = new Date().getFullYear();
 ---
-<Section id="contact" heading="Stay in the Loop" eyebrow="Contact" station="contact" align="center" class="contact">
+<Section id="contact" heading={features.registration ? 'Stay in the Loop' : 'Thank You'} eyebrow="Contact" station="contact" align="center" class="contact">
   <div class="contact__grid" data-contact>
     <p class="contact__lede">
-      Speakers and registration are announced first on Instagram and LinkedIn. Follow along.
+      {features.registration
+        ? 'Speakers and registration are announced first on Instagram and LinkedIn. Follow along.'
+        : "ALPHA '26 took place on 12–13 December 2026. Photos and highlights are on Instagram and LinkedIn."}
     </p>
     <ul class="contact__links">
       <li>

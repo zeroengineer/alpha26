@@ -27,8 +27,8 @@ export const features = {
   sponsors: on('sponsors', false),
   /** Collaborators inside the partners section (the section shows if this or `sponsors` is on). */
   collaborators: on('collaborators', true),
-  /** Registration CTA in the hero and footer. */
-  registration: on('registration', true),
+  /** Registration CTA in the hero, nav and footer. Off: ALPHA '26 concluded on 13 Dec 2026; the hero shows a thank-you line instead. */
+  registration: on('registration', false),
 } satisfies Record<string, boolean>;
 
 export type FeatureKey = keyof typeof features;
@@ -48,7 +48,7 @@ export const site = {
   /** Search: <title> (≤60 chars) and meta description (≤155 chars). */
   seoTitle: "ALPHA '26 | IEEE Malabar Subsection · 12–13 Dec, Kozhikode",
   seoDescription:
-    "IEEE Malabar Subsection's two-day residential programme on engineering careers and ventures in the age of AI. 12–13 Dec 2026, KMCT IETM, Kozhikode.",
+    "IEEE Malabar Subsection's two-day residential programme on engineering careers and ventures in the age of AI, held 12–13 Dec 2026 at KMCT IETM, Kozhikode.",
   /** Event hours in IST, for structured data. */
   hours: { start: '09:00:00+05:30', end: '17:00:00+05:30' },
   /** Ticket prices (early bird) in INR and when sales opened. */
